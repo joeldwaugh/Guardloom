@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/joeldwaugh/Guardloom/schemas/bypass-finding.schema.json",
+  "title": "Control-plane bypass finding",
+  "type": "object",
+  "required": ["finding_id", "family", "severity", "source", "reasons", "summary"],
+  "properties": {
+    "finding_id": { "type": "string" },
+    "family": { "const": "control_bypass" },
+    "severity": { "type": "string" },
+    "source": { "type": "string" },
+    "reasons": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "summary": { "type": "string" }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/joeldwaugh/Guardloom/schemas/gateway-audit-event.schema.json",
+  "title": "Wardthread gateway audit event (Guardloom ingest fixture)",
+  "type": "object",
+  "required": ["event_id", "timestamp", "decision"],
+  "properties": {
+    "event_id": { "type": "string" },
+    "timestamp": { "type": "string" },
+    "workflow_id": { "type": ["string", "null"] },
+    "trace_id": { "type": ["string", "null"] },
+    "span_id": { "type": ["string", "null"] },
+    "agent_id": { "type": ["string", "null"] },
+    "decision": { "type": "string" },
+    "tool_name": { "type": ["string", "null"] },
+    "tool_call_id": { "type": ["string", "null"] },
+    "destination": { "type": ["string", "null"] },
+    "src_host": { "type": ["string", "null"] }
+  },
+  "additionalProperties": true
+}
