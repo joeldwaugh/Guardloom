@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/joeldwaugh/Guardloom/schemas/otel-span.schema.json",
+  "title": "OpenTelemetry GenAI span (Guardloom ingest fixture)",
+  "type": "object",
+  "required": ["trace_id", "span_id", "name"],
+  "properties": {
+    "trace_id": { "type": "string" },
+    "span_id": { "type": "string" },
+    "name": { "type": "string" },
+    "start_time": { "type": "string" },
+    "workflow_id": { "type": ["string", "null"] },
+    "attributes": { "type": "object" }
+  },
+  "additionalProperties": true
+}

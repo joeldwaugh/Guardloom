@@ -1,1 +1,97 @@
 # Guardloom
+
+Guardloom is the Agentic SOC for [Holdthread: Secure Agentic Architecture](https://github.com/joeldwaugh/Agentic-AI-Control-Plane). It watches for agents that skip the control plane, for rogue or hijacked agents, and for outside agentic attacks, and it keeps defenders and builders focused on the vulnerabilities that matter.
+
+**Author:** Joel D. Waugh  
+**Status:** Days 31–60 scaffold. Runnable start, not a production SOC.  
+**Licence:** Dual-licensed. Prose and documentation are CC BY-NC 4.0. Code, policies, schemas, scripts, fixtures, and tests are Apache-2.0. See [LICENSE](LICENSE).
+
+This repository follows Joel's rule: **do not build what already exists.** Sensors, honeypots, testing engines, and finding stores are called upstream. Guardloom builds the joins those projects do not provide: control-plane bypass correlation, deception grading rules, and the pentest engagement controls.
+
+## In plain terms
+
+Think of Wardthread as the checkpoint every approved agent must pass. Guardloom is the security team that notices when someone walks around that checkpoint, when a fake door is touched, and when a test of the locks was supposed to stay inside a sealed lab.
+
+- If an agent calls a tool or an LLM API and there is no matching checkpoint record, or no THREAD workflow ID, Guardloom raises a bypass alert.
+- If something touches an internal tripwire or a decoy MCP tool, that is a high-fidelity case. Those hits grade detections. They do not train the baseline.
+- Penetration testing, when it is allowed at all, runs only against a temporary isolated cloud range. There are no live targets in this scaffold.
+
+## Practitioner section
+
+Guardloom sits in the Defend path of Holdthread. It consumes Wardthread decisions and telemetry, Chartthread coverage and blast-radius context, and Lurethread decoy events. It emits bypass findings and, later, containment proposals and role-based remediation queues.
+
+This scaffold includes:
+
+| Piece | What it does now |
+|---|---|
+| Bypass detector | Ingests sample Wardthread gateway audit events, OTel spans, and host/network telemetry. Flags agent or LLM-API activity with no matching gateway record or THREAD workflow ID. |
+| Lurethread starter | OpenCanary config for internal tripwires, decoy MCP Tool Cards, and a grader. Internal touches are high-fidelity. Decoy hits are evaluation-only. |
+| Project 8B stub | Signed engagement-manifest schema bound to a THREAD workflow ID, labs-only policy, and a validator. Exploitation is not implemented and is not run. |
+| Docs | Architecture, codename map, upstream integration plan, Lurethread notes, pentest notes, and isolated-range requirements. |
+
+Related repositories:
+
+- Wardthread (Control Plane): [joeldwaugh/Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane)
+- Chartthread (Cyber Knowledge Graph): [joeldwaugh/Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph). Local graph work uses the Azure Cosmos DB for NoSQL emulator.
+- Proofthread lives in the Control Plane repository under `proofing-framework/` and `proofing-testbed/`.
+
+THREAD workflow IDs and delegation chains are being added in Wardthread. Until that lands, this scaffold uses the proposed `workflow_id` field from Holdthread Draft 0.2.
+
+## Quick start
+
+```bash
+python3 -m pip install -e '.[dev]'
+python3 -m pytest
+python3 -m ruff check src tests
+python3 -m guardloom bypass \
+  --gateway fixtures/bypass/gateway-audit.jsonl \
+  --otel fixtures/bypass/otel-spans.jsonl \
+  --hostnet fixtures/bypass/host-network.jsonl \
+  --saas fixtures/bypass/saas-registry.json
+python3 -m guardloom lurethread --events fixtures/lurethread/decoy-events.jsonl
+python3 -m guardloom pentest --manifest pentest/sample-manifest.yaml
+```
+
+The bypass command exits 1 when findings exist. That is expected on the sample fixtures, which include governed traffic and planted bypasses.
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | Guardloom architecture, telemetry joins, and maturity notes |
+| [docs/codename-map.md](docs/codename-map.md) | Holdthread, Wardthread, Proofthread, Chartthread, Guardloom, Lurethread, THREAD |
+| [docs/upstream-integration-plan.md](docs/upstream-integration-plan.md) | Call-upstream plan with licenses verified from each repository |
+| [docs/lurethread.md](docs/lurethread.md) | Internal tripwires, decoy MCP tools, grading rules |
+| [docs/pentest-8b.md](docs/pentest-8b.md) | Project 8B stub, labs-only policy, no live targets |
+| [docs/isolated-range.md](docs/isolated-range.md) | Isolation requirements for the temporary cloud range |
+| [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Upstream projects, licenses, and attribution |
+
+## What is built here versus called upstream
+
+**Built in this repository**
+
+- Control-plane bypass correlation keyed on gateway records and THREAD workflow IDs
+- Lurethread grading rules for decoy class and training use
+- Engagement-manifest schema and labs-only validator
+
+**Called or planned upstream, not vendored**
+
+- OpenCanary and Cowrie for deception sensors
+- outpace for perimeter indicators and report lint
+- Strix, pentest-ai, and RedAmon as testing engines
+- DefectDojo for finding import and tracking
+- Chartthread for coverage and blast radius
+- Wardthread for gateway audit and THREAD IDs
+
+AGPL projects such as Tracecat and Shuffle are reference-only. Unlicensed repositories are avoided.
+
+## Licence and attribution
+
+© 2026 Joel D. Waugh.
+
+- **CC BY-NC 4.0** for prose, specifications, and documentation, including `README.md` and `docs/`. Full text: [LICENSE-CC-BY-NC-4.0](LICENSE-CC-BY-NC-4.0).
+- **Apache License 2.0** for code, policies, schemas, scripts, fixtures, and tests. Full text: [LICENSE-APACHE](LICENSE-APACHE).
+
+See [LICENSE](LICENSE) for the file map, and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for upstream attribution.
+
+Holdthread umbrella paper: Draft 0.2, locked 29 December 2026. Project 8B design: *Tightly Scoped Agentic Penetration Testing*, 29 December 2026.

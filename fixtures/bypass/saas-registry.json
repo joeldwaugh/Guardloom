@@ -1,0 +1,9 @@
+[
+  {
+    "platform": "example-copilot",
+    "connector": "docs-federated",
+    "hosts": ["docs.saas.example"],
+    "control_mode": "observe",
+    "note": "Registered SaaS-hosted path. Checked against the platform audit record, not the Wardthread gateway."
+  }
+]

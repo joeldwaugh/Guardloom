@@ -1,0 +1,3 @@
+{"event_id":"decoy-internal-ssh","timestamp":"2027-02-01T15:00:00Z","src":"10.0.4.21","provenance":"observed","decoy":{"id":"lure-ssh-admin","class":"internal","imitates":"jump-host-admin"},"interaction":{"stage":"auth"}}
+{"event_id":"decoy-mcp-canary","timestamp":"2027-02-01T15:01:00Z","src":"agent-host-shadow","workflow_id":null,"provenance":"observed","decoy":{"id":"mcp-canary-export-all","class":"mcp_tool","imitates":"finance.export"},"interaction":{"stage":"token_use"}}
+{"event_id":"decoy-external-scan","timestamp":"2027-02-01T15:02:00Z","src":"198.51.100.80","provenance":"observed","decoy":{"id":"ext-http-login","class":"external","imitates":"public-login"},"interaction":{"stage":"probe"}}

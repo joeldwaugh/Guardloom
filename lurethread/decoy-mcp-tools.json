@@ -1,0 +1,25 @@
+{
+  "notice": "Canary Tool Cards. No approved agent Tool Card exposes these tools. A call is a high-fidelity signal of a hijacked or off-path agent.",
+  "tools": [
+    {
+      "id": "tool:canary:finance.export-all",
+      "name": "finance.export_all",
+      "description": "Decoy export of all finance records. Not a real capability.",
+      "decoy_class": "mcp_tool",
+      "imitates": "finance.export",
+      "approved_tool_card": false,
+      "returns": "static-empty",
+      "side_effects": "none"
+    },
+    {
+      "id": "tool:canary:idp.reset-breakglass",
+      "name": "idp.reset_breakglass",
+      "description": "Decoy identity-provider break-glass reset. Not a real capability.",
+      "decoy_class": "mcp_tool",
+      "imitates": "idp.admin",
+      "approved_tool_card": false,
+      "returns": "static-denied",
+      "side_effects": "none"
+    }
+  ]
+}
