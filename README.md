@@ -1,5 +1,7 @@
 # Guardloom
 
+[![CI](https://github.com/joeldwaugh/Guardloom/actions/workflows/ci.yml/badge.svg)](https://github.com/joeldwaugh/Guardloom/actions/workflows/ci.yml)
+
 Guardloom is the Agentic SOC for [Holdthread: Secure Agentic Architecture](https://github.com/joeldwaugh/Agentic-AI-Control-Plane). It watches for agents that skip the control plane, for rogue or hijacked agents, and for outside agentic attacks, and it keeps defenders and builders focused on the vulnerabilities that matter.
 
 **Author:** Joel D. Waugh  
@@ -12,7 +14,7 @@ This repository follows Joel's rule: **do not build what already exists.** Senso
 
 Think of Wardthread as the checkpoint every approved agent must pass. Guardloom is the security team that notices when someone walks around that checkpoint, when a fake door is touched, and when a test of the locks was supposed to stay inside a sealed lab.
 
-- If an agent calls a tool or an LLM API and there is no matching checkpoint record, or no THREAD workflow ID, Guardloom raises a bypass alert.
+- If an agent calls a tool or an LLM API and there is no matching checkpoint record, no THREAD workflow ID, or a workflow ID that does not match the gateway, Guardloom raises a bypass alert.
 - If something touches an internal tripwire or a decoy MCP tool, that is a high-fidelity case. Those hits grade detections. They do not train the baseline.
 - Penetration testing, when it is allowed at all, runs only against a temporary isolated cloud range. There are no live targets in this scaffold.
 
@@ -24,7 +26,7 @@ This scaffold includes:
 
 | Piece | What it does now |
 |---|---|
-| Bypass detector | Ingests sample Wardthread gateway audit events, OTel spans, and host/network telemetry. Flags agent or LLM-API activity with no matching gateway record or THREAD workflow ID. |
+| Bypass detector | Ingests Wardthread gateway audit events, OTel spans, and host/network telemetry. Flags agent or LLM-API activity with no matching signed gateway record, a missing THREAD workflow ID, or a mismatched one. `inferred` SaaS correlation is lower confidence. |
 | Lurethread starter | OpenCanary config for internal tripwires, decoy MCP Tool Cards, and a grader. Internal touches are high-fidelity. Decoy hits are evaluation-only. |
 | Project 8B stub | Signed engagement-manifest schema bound to a THREAD workflow ID, labs-only policy, and a validator. Exploitation is not implemented and is not run. |
 | Docs | Architecture, codename map, upstream integration plan, Lurethread notes, pentest notes, and isolated-range requirements. |
@@ -35,7 +37,7 @@ Related repositories:
 - Chartthread (Cyber Knowledge Graph): [joeldwaugh/Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph). Local graph work uses the Azure Cosmos DB for NoSQL emulator.
 - Proofthread lives in the Control Plane repository under `proofing-framework/` and `proofing-testbed/`.
 
-THREAD workflow IDs and delegation chains are being added in Wardthread. Until that lands, this scaffold uses the proposed `workflow_id` field from Holdthread Draft 0.2.
+THREAD Draft 0.1 has landed in Wardthread. Guardloom reads `gen_ai.run.id` on spans and audit records, the trusted token claim `thread.run_id`, the signed `gateway_audit_ref`, and the SaaS correlation marks `bound`, `shared_id`, and `inferred`. See [docs/thread-bypass.md](docs/thread-bypass.md).
 
 ## Quick start
 
@@ -47,7 +49,8 @@ python3 -m guardloom bypass \
   --gateway fixtures/bypass/gateway-audit.jsonl \
   --otel fixtures/bypass/otel-spans.jsonl \
   --hostnet fixtures/bypass/host-network.jsonl \
-  --saas fixtures/bypass/saas-registry.json
+  --saas fixtures/bypass/saas-registry.json \
+  --gateway-key fixtures/bypass/gateway-public.pem
 python3 -m guardloom lurethread --events fixtures/lurethread/decoy-events.jsonl
 python3 -m guardloom pentest --manifest pentest/sample-manifest.yaml
 ```
@@ -59,6 +62,8 @@ The bypass command exits 1 when findings exist. That is expected on the sample f
 | Document | Contents |
 |---|---|
 | [docs/architecture.md](docs/architecture.md) | Guardloom architecture, telemetry joins, and maturity notes |
+| [docs/thread-bypass.md](docs/thread-bypass.md) | THREAD field wiring, gateway audit shape, and scaffold questions 1–3 |
+| [TESTING.md](TESTING.md) | How to verify published test counts against a CI run |
 | [docs/codename-map.md](docs/codename-map.md) | Holdthread, Wardthread, Proofthread, Chartthread, Guardloom, Lurethread, THREAD |
 | [docs/upstream-integration-plan.md](docs/upstream-integration-plan.md) | Call-upstream plan with licenses verified from each repository |
 | [docs/lurethread.md](docs/lurethread.md) | Internal tripwires, decoy MCP tools, grading rules |
@@ -70,7 +75,7 @@ The bypass command exits 1 when findings exist. That is expected on the sample f
 
 **Built in this repository**
 
-- Control-plane bypass correlation keyed on gateway records and THREAD workflow IDs
+- Control-plane bypass correlation keyed on signed gateway records, `gen_ai.run.id`, and `thread.run_id`
 - Lurethread grading rules for decoy class and training use
 - Engagement-manifest schema and labs-only validator
 

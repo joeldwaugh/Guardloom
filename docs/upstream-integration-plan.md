@@ -42,7 +42,7 @@ Unlicensed repositories are avoided. Guardloom does not vendor them, fork them, 
 
 | Component | Repository | Notes |
 |---|---|---|
-| Wardthread | [joeldwaugh/Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane) | Dual license matches this repo. THREAD workflow IDs are in progress. |
+| Wardthread | [joeldwaugh/Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane) | Dual license matches this repo. THREAD Draft 0.1 is on `main` at `bdb4739`. Guardloom consumes `gen_ai.run.id`, `thread.run_id`, and signed `gateway_audit_ref` records. |
 | Chartthread | [joeldwaugh/Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) | Graph queries for coverage and blast radius. Local runs use the Azure Cosmos DB for NoSQL emulator. |
 | Proofthread | Same Control Plane repository | Promotion gate for detections and graph changes. |
 
@@ -57,7 +57,7 @@ These joins were not found as a ready-made open-source product in the Holdthread
 ## Planned call sequence
 
 1. Keep this scaffold on fixtures.
-2. Point the bypass detector at real Wardthread audit export once THREAD IDs exist.
+2. Point the bypass detector at real Wardthread audit export. THREAD IDs and signed `gateway_audit_ref` objects now exist on Control Plane `bdb4739`.
 3. Run OpenCanary from upstream packages with `lurethread/opencanary.conf`. Do not copy OpenCanary source.
 4. Start outpace in alert-only mode on retained perimeter logs. Attribute CC BY 4.0 indicators.
 5. Import existing findings into DefectDojo. Do not start live testing.

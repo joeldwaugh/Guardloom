@@ -1,0 +1,51 @@
+# Testing
+
+If we claim a test result, we need to be able to back it up.
+
+A published pass count, fail count, or "all tests passed" statement is valid only when it cites a GitHub Actions run URL for the commit in question. Text in a pull request description is not evidence by itself.
+
+## How to verify a claimed result
+
+1. Find the commit SHA named in the claim.
+2. Open the [CI workflow runs](https://github.com/joeldwaugh/Guardloom/actions/workflows/ci.yml) and select the run for that commit. You can also open the commit on GitHub and follow its checks.
+3. Read the **CI summary** job summary. It lists the commit SHA and the exact pass, fail, error, skip, and total counts for each suite, including the pytest suites.
+4. Download that run's artifacts. Keep them with the claim if you need the raw files.
+
+Each suite also writes its own job summary with the same commit SHA and counts.
+
+## What CI runs
+
+The CI workflow runs on every pull request, on every push to `main`, on pushes to `cursor/**` branches, and when started by hand with **Run workflow**.
+
+It lints the workflow files with zizmor, then runs Ruff and pytest.
+
+| Job | What it runs | Artifact |
+|---|---|---|
+| zizmor | offline zizmor 1.34.0 audit of `.github/workflows` | `zizmor-results` |
+| lint | `ruff check` and `ruff format --check` | `lint-results` |
+| pytest | the Guardloom pytest suite, with JUnit XML | `pytest-results` |
+| CI summary | combined counts for the commit | `ci-summary` |
+
+CI uses Python 3.12 and zizmor 1.34.0. The zizmor job runs with online audits off. Artifacts are kept for 90 days.
+
+Machine-readable files in the artifacts:
+
+- pytest: `pytest.xml` (JUnit XML)
+- lint: `checks.json`
+- zizmor: `zizmor.json` and `zizmor.sarif`
+- every suite: `counts.json`
+
+## How to run the same checks locally
+
+```sh
+python3 -m pip install -e '.[dev]'
+python3 -m ruff check src tests
+python3 -m ruff format --check src tests
+python3 -m pytest --junitxml=pytest.xml
+```
+
+Local runs help you debug. They do not replace a CI run when you publish a result.
+
+## Licence
+
+This file is documentation and is licensed under CC BY-NC 4.0. The workflow files and scripts under `.github/` are licensed under Apache-2.0. See [LICENSE](LICENSE).

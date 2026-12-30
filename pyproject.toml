@@ -11,6 +11,7 @@ requires-python = ">=3.11"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Joel D. Waugh" }]
 dependencies = [
+  "cryptography>=41.0",
   "jsonschema>=4.21",
   "pyyaml>=6.0",
 ]

@@ -12,7 +12,12 @@
     "src_process": { "type": ["string", "null"] },
     "dst_host": { "type": ["string", "null"] },
     "dst_port": { "type": ["integer", "null"] },
-    "workflow_id": { "type": ["string", "null"] },
+    "thread.run_id": { "type": ["string", "null"] },
+    "gen_ai.run.id": { "type": ["string", "null"] },
+    "thread.correlation.quality": {
+      "type": ["string", "null"],
+      "enum": ["bound", "shared_id", "inferred", null]
+    },
     "tool_call_id": { "type": ["string", "null"] }
   },
   "additionalProperties": true
