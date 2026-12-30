@@ -17,7 +17,7 @@ Each suite also writes its own job summary with the same commit SHA and counts.
 
 The CI workflow runs on every pull request, on every push to `main`, on pushes to `cursor/**` branches, and when started by hand with **Run workflow**.
 
-The **security-scan** workflow runs on every pull request, on every push to `main`, weekly, and when started by hand. Scorecard runs on pull requests as well as on `main`, the weekly schedule, and `workflow_dispatch`. It is not a required check yet. Read [docs/security-scanning.md](docs/security-scanning.md) before citing a finding count.
+The **security-scan** workflow runs on every pull request, on every push to `main`, weekly, and when started by hand. The **scorecard** workflow runs on the same events and publishes results only from `main`. Neither is a required check yet. Read [docs/security-scanning.md](docs/security-scanning.md) before citing a finding count.
 
 It lints the workflow files with zizmor, then runs Ruff and pytest.
 
@@ -28,7 +28,7 @@ It lints the workflow files with zizmor, then runs Ruff and pytest.
 | pytest | the Guardloom pytest suite, with JUnit XML | `pytest-results` |
 | CI summary | combined counts for the commit | `ci-summary` |
 
-The security-scan workflow writes these 90-day artifacts: `codeql-results`, `semgrep-results`, `bandit-results`, `osv-scanner-results`, `pip-audit-results`, `dependency-review-results`, `gitleaks-results`, `gitleaks-history-results`, `trivy-results`, `hadolint-results`, `scorecard-results`, `language-coverage-results`, and `security-scan-summary`. The `language-coverage` job fails when a new language or package manifest has no entry in `security/language-coverage.yml`. The `findings-to-issues` job dry-runs on every security-scan event and logs the fingerprints it would create. It writes Issues only when the repository variable `SECURITY_ISSUES_ENABLED` is `true`.
+The security-scan workflow writes these 90-day artifacts: `codeql-results`, `semgrep-results`, `bandit-results`, `osv-scanner-results`, `pip-audit-results`, `dependency-review-results`, `gitleaks-results`, `gitleaks-history-results`, `trivy-results`, `hadolint-results`, `language-coverage-results`, `issue-sync-results`, and `security-scan-summary`. The scorecard workflow writes `scorecard-results`. The `language-coverage` job fails when a new language or package manifest has no entry in `security/language-coverage.yml`. The `findings-to-issues` job runs the issue-sync unit tests on every security-scan, dry-runs the root-cause mapping, and writes Issues only when the repository variable `SECURITY_ISSUES_ENABLED` is `true`.
 
 CI uses Python 3.12 and zizmor 1.34.0. The zizmor job runs with online audits off. Artifacts are kept for 90 days.
 

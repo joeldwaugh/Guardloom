@@ -26,6 +26,7 @@ file.
      security/
      .gitleaks.toml
      .semgrepignore
+     .gitattributes
 
    Policy files use the extensions .rego, .cedar, and .cedarschema.
    JSON Schema files use the suffix .schema.json.

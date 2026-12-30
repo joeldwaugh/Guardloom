@@ -5,7 +5,8 @@
 # Guardloom languages are Python and Rego (policy package guardloom.pentest).
 # GitHub linguist reports Python and Open Policy Agent for .rego files.
 # File detection also finds GitHub Actions, Shell, Makefile, and pyproject.toml.
-# Rego is outside CodeQL's coverage.
+# Rego is outside CodeQL's coverage. The Rust fixture under security/fixtures/
+# is marked linguist-vendored so it does not appear as a repository language.
 
 languages:
   Python:
