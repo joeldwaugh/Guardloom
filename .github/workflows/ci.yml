@@ -168,7 +168,8 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .tools/outpace
-          key: outpace-18c674fe942c2ad67e86860e4ef730770a3ec61bf708afee4b43120d76c666d8-5005aeddedf89e9a739c2d2ee6943790bd24416e7cb1748b87039e23409f9ede
+          # Keyed on security/outpace-pin.json, which holds the SHA256SUMS and skill digests.
+          key: outpace-pin-${{ hashFiles('security/outpace-pin.json') }}
 
       - name: Fetch pinned outpace v1.1.1
         env:

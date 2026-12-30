@@ -15,3 +15,8 @@ paths = [
   # credential, or live secret.
   '''fixtures/bypass/gateway-public\.pem$''',
 ]
+# The first cache key on this branch concatenated two published outpace
+# SHA-256 pins. Those digests are public checksums, not credentials.
+regexes = [
+  '''outpace-[a-f0-9]{64}-[a-f0-9]{64}''',
+]
