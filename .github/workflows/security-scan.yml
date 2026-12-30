@@ -951,8 +951,19 @@ jobs:
         with:
           path: artifacts
 
+      - name: Dry-run issue fingerprints
+        if: vars.SECURITY_ISSUES_ENABLED != 'true'
+        env:
+          SECURITY_ISSUES_ENABLED: ${{ vars.SECURITY_ISSUES_ENABLED }}
+        run: |
+          python3 .github/scripts/sync-security-issues.py \
+            --artifacts-dir artifacts \
+            --repo "$GITHUB_REPOSITORY" \
+            --run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+            --dry-run
+
       - name: Dry-run issue fingerprints on pull requests
-        if: github.event_name == 'pull_request'
+        if: vars.SECURITY_ISSUES_ENABLED == 'true' && github.event_name == 'pull_request'
         run: |
           python3 .github/scripts/sync-security-issues.py \
             --artifacts-dir artifacts \
@@ -961,9 +972,10 @@ jobs:
             --dry-run
 
       - name: Sync HIGH and CRITICAL findings to GitHub Issues
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        if: vars.SECURITY_ISSUES_ENABLED == 'true' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main'))
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          SECURITY_ISSUES_ENABLED: ${{ vars.SECURITY_ISSUES_ENABLED }}
         run: |
           python3 .github/scripts/sync-security-issues.py \
             --artifacts-dir artifacts \

@@ -79,9 +79,20 @@ and records an empty report until a Dockerfile is added.
 
 The repository owner tracks work in GitHub Issues. The `findings-to-issues`
 job reads the security-scan artifacts and, when the API allows it, open
-code-scanning alerts. Pull requests dry-run the fingerprint list. Pushes to
-`main`, the weekly schedule, and `workflow_dispatch` create, update, close,
-or reopen issues.
+code-scanning alerts.
+
+This job ships in **dry-run mode only**. It logs the fingerprints it would
+create and does not create, update, close, or reopen Issues on `main`, the
+weekly schedule, `workflow_dispatch`, or pull requests. Writes stay off
+until the repository variable `SECURITY_ISSUES_ENABLED` is set to `true`.
+The Control Plane grouping fix is still pending: that job opened one Issue
+per tool, line, and advisory alias, and it used GitHub alert severity
+instead of the gate severity. Leave the variable unset until that grouping
+is fixed.
+
+When `SECURITY_ISSUES_ENABLED=true`, pull requests still dry-run the
+fingerprint list. Pushes to `main`, the weekly schedule, and
+`workflow_dispatch` then create, update, close, or reopen issues.
 
 - One issue per HIGH or CRITICAL finding, including baseline items.
 - Labels: `security`, `severity:high` or `severity:critical`, and

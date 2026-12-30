@@ -205,6 +205,8 @@ def main() -> int:
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
     if not args.repo:
         raise SystemExit("GITHUB_REPOSITORY is required")
+    if os.environ.get("SECURITY_ISSUES_ENABLED", "").strip().lower() != "true":
+        args.dry_run = True
     if not token and not args.dry_run:
         raise SystemExit("GITHUB_TOKEN is required")
 

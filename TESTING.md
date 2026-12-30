@@ -28,7 +28,7 @@ It lints the workflow files with zizmor, then runs Ruff and pytest.
 | pytest | the Guardloom pytest suite, with JUnit XML | `pytest-results` |
 | CI summary | combined counts for the commit | `ci-summary` |
 
-The security-scan workflow writes these 90-day artifacts: `codeql-results`, `semgrep-results`, `bandit-results`, `osv-scanner-results`, `pip-audit-results`, `dependency-review-results`, `gitleaks-results`, `gitleaks-history-results`, `trivy-results`, `hadolint-results`, `scorecard-results`, `language-coverage-results`, and `security-scan-summary`. The `language-coverage` job fails when a new language or package manifest has no entry in `security/language-coverage.yml`. The `findings-to-issues` job runs on `main`, the weekly schedule, and `workflow_dispatch`.
+The security-scan workflow writes these 90-day artifacts: `codeql-results`, `semgrep-results`, `bandit-results`, `osv-scanner-results`, `pip-audit-results`, `dependency-review-results`, `gitleaks-results`, `gitleaks-history-results`, `trivy-results`, `hadolint-results`, `scorecard-results`, `language-coverage-results`, and `security-scan-summary`. The `language-coverage` job fails when a new language or package manifest has no entry in `security/language-coverage.yml`. The `findings-to-issues` job dry-runs on every security-scan event and logs the fingerprints it would create. It writes Issues only when the repository variable `SECURITY_ISSUES_ENABLED` is `true`.
 
 CI uses Python 3.12 and zizmor 1.34.0. The zizmor job runs with online audits off. Artifacts are kept for 90 days.
 
