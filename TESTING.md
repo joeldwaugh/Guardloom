@@ -25,7 +25,7 @@ It lints the workflow files with zizmor, then runs Ruff, pytest, and a clean whe
 |---|---|---|
 | zizmor | offline zizmor 1.34.0 audit of `.github/workflows` | `zizmor-results` |
 | lint | `ruff check` and `ruff format --check` | `lint-results` |
-| pytest | the Guardloom pytest suite, with JUnit XML | `pytest-results` |
+| pytest | fetches and verifies the pinned outpace archive, then runs the pytest suite, with JUnit XML | `pytest-results` |
 | package | builds the `thread-loom` wheel and sdist, installs the wheel in a clean virtualenv, and runs old and new imports plus both CLIs | `package-results` |
 | CI summary | combined counts for the commit | `ci-summary` |
 

@@ -6,7 +6,7 @@ Joel Waugh approved a manual T1 admission of [outpace](https://github.com/kkmook
 
 ## What this lane does
 
-Setup and tests fetch the published `dfir-investigation.skill` archive, check it against the release `SHA256SUMS` and the tag commit, and fail closed on a mismatch. A cached copy is reused only after the same checks pass.
+Setup and tests fetch the published `dfir-investigation.skill` archive, check it against the release `SHA256SUMS` and the tag commit, and fail closed on a mismatch. GitHub API calls send `GITHUB_TOKEN` or `GH_TOKEN` when one is set, and retry rate-limit and 5xx responses. CI caches the verified archive with a key built from the pinned SHA256SUMS and skill digests. A cache hit still re-checks the checksums and script hashes. The tag commit is re-checked when a token is available; otherwise the cached tag-commit record must match the pin.
 
 The adapter then calls three pinned CLIs as a subprocess:
 

@@ -202,5 +202,5 @@ def test_pin_mismatch_fails_closed(tmp_path: Path, monkeypatch: pytest.MonkeyPat
         "guardloom.outpace.pin._verify_tag_commit",
         lambda pin: (_ for _ in ()).throw(PinError("tag lookup failed")),
     )
-    with pytest.raises(PinError):
+    with pytest.raises(PinError, match="cached"):
         ensure_outpace(cache)
