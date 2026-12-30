@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/joeldwaugh/Guardloom/schemas/decoy-event.schema.json",
+  "$id": "https://joelwaugh.pages.dev/schemas/thread/v1/loom/decoy-event.schema.json",
   "title": "Lurethread decoy event",
   "type": "object",
   "required": ["event_id", "decoy"],

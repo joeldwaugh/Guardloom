@@ -14,6 +14,6 @@ Names locked on 29 December 2026 in Holdthread Draft 0.2. Pair each name with it
 
 Existing repository names stay unchanged. The table is the mapping.
 
-THREAD Architecture code names: `thread_ward`, `thread_proof`, `thread_chart`, `thread_loom`, `thread_lure`. Guardloom keeps its public name, the `guardloom` CLI, and schema `$id` values. Proofthread code now lives at `proofing-testbed/src/thread_proof/`, with `proofing` aliases.
+THREAD Architecture code names: `thread_ward`, `thread_proof`, `thread_chart`, `thread_loom`, `thread_lure`. Guardloom keeps its public name and the `guardloom` CLI. Guardloom-owned schema `$id` values use the THREAD loom namespace. Readers accept both the previous GitHub `$id` values and the new ones. Proofthread code now lives at `proofing-testbed/src/thread_proof/`, with `proofing` aliases.
 
 THREAD is a specification name, not a conversation thread. `gen_ai.conversation.id` identifies a chat session. The workflow ID identifies one unit of work across agents, tools, approvals, and SOC records. Spans and audit records carry it as `gen_ai.run.id`. The trusted token copy is `thread.run_id`.

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/joeldwaugh/Guardloom/schemas/gateway-audit-event.schema.json",
+  "$id": "https://joelwaugh.pages.dev/schemas/thread/v1/common/gateway-audit-event.schema.json",
   "title": "Wardthread gateway audit event (Guardloom ingest fixture)",
   "description": "Shape follows Wardthread proofing-testbed gateway events at Agentic-AI-Control-Plane bdb4739: authorization kind, OTel attributes with gen_ai.run.id, OCSF unmapped run ID, and a signed gateway_audit_ref. Current Control Plane code lives at proofing-testbed/src/thread_proof/, with proofing aliases.",
   "type": "object",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/joeldwaugh/Guardloom/schemas/host-network-event.schema.json",
+  "$id": "https://joelwaugh.pages.dev/schemas/thread/v1/loom/host-network-event.schema.json",
   "title": "Host or network telemetry event (Guardloom ingest fixture)",
   "type": "object",
   "required": ["event_id", "timestamp", "kind"],

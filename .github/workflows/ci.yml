@@ -246,6 +246,29 @@ jobs:
           retention-days: 90
           if-no-files-found: warn
 
+  contract-copies:
+    name: contract copies
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check pinned contract copies
+        env:
+          RESULTS_DIR: ${{ github.workspace }}/ci-results/contract-copies
+        run: .github/scripts/run-contract-copies.sh
+
+      - name: Upload contract copy results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: contract-copies-results
+          path: ci-results/contract-copies
+          retention-days: 90
+          if-no-files-found: warn
+
   ci-summary:
     name: CI summary
     runs-on: ubuntu-24.04
@@ -255,6 +278,7 @@ jobs:
       - lint
       - pytest
       - package
+      - contract-copies
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -272,6 +296,7 @@ jobs:
           LINT_RESULT: ${{ needs.lint.result }}
           PYTEST_RESULT: ${{ needs.pytest.result }}
           PACKAGE_RESULT: ${{ needs.package.result }}
+          CONTRACT_COPIES_RESULT: ${{ needs.contract-copies.result }}
         run: |
           python3 .github/scripts/write-combined-summary.py \
             --commit "$COMMIT_SHA" \
@@ -282,10 +307,12 @@ jobs:
             --suite "lint" lint-results \
             --suite "pytest" pytest-results \
             --suite "package" package-results \
+            --suite "contract copies" contract-copies-results \
             --job-result "zizmor" "$ZIZMOR_RESULT" \
             --job-result "lint" "$LINT_RESULT" \
             --job-result "pytest" "$PYTEST_RESULT" \
-            --job-result "package" "$PACKAGE_RESULT"
+            --job-result "package" "$PACKAGE_RESULT" \
+            --job-result "contract copies" "$CONTRACT_COPIES_RESULT"
 
       - name: Upload combined summary
         if: always()

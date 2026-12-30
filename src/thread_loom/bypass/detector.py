@@ -28,6 +28,7 @@ from thread_loom.bypass.fields import (
     lookup,
     valid_workflow_id,
 )
+from thread_loom.schema_ids import output_schema_id, require_record_schema
 from thread_loom.timeutil import parse_timestamp, within_window
 
 ALLOW_DECISIONS = {"allow", "approved"}
@@ -250,6 +251,7 @@ def _finding(
     gateway_ref = structured_audit_ref(gateway) if gateway else None
     finding_key = lookup(record, "event_id", "span_id", "id") or "unknown"
     return {
+        "schema": output_schema_id("bypass-finding"),
         "finding_id": f"bypass-{source}-{finding_key}",
         "family": "control_bypass",
         "severity": _severity(reasons, confidence),
@@ -359,6 +361,13 @@ def detect_bypasses(
     gateway_public_key: bytes | str | None = None,
 ) -> list[dict[str, Any]]:
     """Return bypass findings for unmatched or unidentified agent activity."""
+    for event in gateway_events:
+        require_record_schema(event, "gateway-audit-event")
+    for span in otel_spans:
+        require_record_schema(span, "otel-span")
+    for event in host_events:
+        require_record_schema(event, "host-network-event")
+
     index = _index_gateway(gateway_events, gateway_public_key)
     findings: list[dict[str, Any]] = []
 

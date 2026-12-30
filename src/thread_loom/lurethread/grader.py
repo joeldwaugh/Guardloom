@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from thread_loom.schema_ids import output_schema_id, require_record_schema
+
 HIGH_FIDELITY_CLASSES = {"internal", "mcp_tool"}
 MEDIUM_CLASSES = {"edge"}
 LOW_CLASSES = {"external"}
@@ -23,6 +25,7 @@ def _decoy_class(event: dict[str, Any]) -> str:
 def grade_decoy_events(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     graded: list[dict[str, Any]] = []
     for event in events:
+        require_record_schema(event, "decoy-event")
         decoy_class = _decoy_class(event)
         if decoy_class in HIGH_FIDELITY_CLASSES:
             fidelity = "high"
@@ -49,6 +52,7 @@ def grade_decoy_events(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
         graded.append(
             {
+                "schema": output_schema_id("decoy-event"),
                 "event_id": event.get("event_id") or event.get("id"),
                 "decoy_id": (event.get("decoy") or {}).get("id") or event.get("decoy_id"),
                 "decoy_class": decoy_class or "unknown",
