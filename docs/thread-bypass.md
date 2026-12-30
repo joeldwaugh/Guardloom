@@ -19,6 +19,8 @@ Baggage and MCP `params._meta` may carry `gen_ai.run.id` for correlation. They a
 
 ## Gateway audit record shape
 
+The ingest schema is a pinned copy of Control Plane `contracts/schemas/gateway-audit-event.schema.json`. Readers accept both the previous Guardloom `$id` and `https://joelwaugh.pages.dev/schemas/thread/v1/common/gateway-audit-event.schema.json`. Signed fixture records are not rewritten.
+
 Fixtures follow the Wardthread gateway event:
 
 - `kind`: `authorization`

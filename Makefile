@@ -12,6 +12,7 @@ lint:
 	python3 -m ruff format --check src tests
 
 check: lint test
+	python3 .github/scripts/check-contract-copies.py
 
 fixtures:
 	python3 -m thread_loom bypass \

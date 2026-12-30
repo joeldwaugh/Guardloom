@@ -12,6 +12,7 @@ from thread_loom.lurethread.grader import grade_decoy_events
 from thread_loom.outpace.adapter import CLOUD_READER, IDP_READER, read_export
 from thread_loom.outpace.pin import PinError, ensure_outpace
 from thread_loom.pentest.manifest import ManifestError, validate_manifest_file
+from thread_loom.schema_ids import SchemaIdError, output_schema_id
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -56,20 +57,44 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "bypass":
         saas = load_json(args.saas) if args.saas else None
-        findings = detect_bypasses(
-            load_jsonl(args.gateway),
-            load_jsonl(args.otel),
-            load_jsonl(args.hostnet),
-            saas_registry=saas,
-            window_seconds=args.window,
-            gateway_public_key=load_public_key(args.gateway_key),
+        try:
+            findings = detect_bypasses(
+                load_jsonl(args.gateway),
+                load_jsonl(args.otel),
+                load_jsonl(args.hostnet),
+                saas_registry=saas,
+                window_seconds=args.window,
+                gateway_public_key=load_public_key(args.gateway_key),
+            )
+        except SchemaIdError as exc:
+            sys.stdout.write(dump_json({"error": str(exc)}))
+            return 2
+        sys.stdout.write(
+            dump_json(
+                {
+                    "schema": output_schema_id("bypass-finding"),
+                    "finding_count": len(findings),
+                    "findings": findings,
+                }
+            )
         )
-        sys.stdout.write(dump_json({"finding_count": len(findings), "findings": findings}))
         return 1 if findings else 0
 
     if args.command == "lurethread":
-        graded = grade_decoy_events(load_jsonl(args.events))
-        sys.stdout.write(dump_json({"event_count": len(graded), "events": graded}))
+        try:
+            graded = grade_decoy_events(load_jsonl(args.events))
+        except SchemaIdError as exc:
+            sys.stdout.write(dump_json({"error": str(exc)}))
+            return 2
+        sys.stdout.write(
+            dump_json(
+                {
+                    "schema": output_schema_id("decoy-event"),
+                    "event_count": len(graded),
+                    "events": graded,
+                }
+            )
+        )
         return 0
 
     if args.command == "pentest":
