@@ -9,6 +9,8 @@ from pathlib import Path
 from guardloom.bypass.detector import detect_bypasses, load_public_key
 from guardloom.io import dump_json, load_json, load_jsonl
 from guardloom.lurethread.grader import grade_decoy_events
+from guardloom.outpace.adapter import CLOUD_READER, IDP_READER, read_export
+from guardloom.outpace.pin import PinError, ensure_outpace
 from guardloom.pentest.manifest import ManifestError, validate_manifest_file
 
 
@@ -35,6 +37,15 @@ def _build_parser() -> argparse.ArgumentParser:
 
     pentest = sub.add_parser("pentest", help="Validate a Project 8B engagement manifest")
     pentest.add_argument("--manifest", required=True, help="Engagement manifest YAML or JSON")
+
+    outpace = sub.add_parser("outpace", help="Read a synthetic lab export with pinned outpace CLIs")
+    outpace.add_argument("--export", required=True, help="CloudTrail, Entra, or Okta JSON export")
+    outpace.add_argument("--reader", choices=["cloud", "idp"], required=True)
+    outpace.add_argument("--source", required=True, help="Declared source name")
+    outpace.add_argument("--system", required=True, help="Declared system name")
+    outpace.add_argument("--period-start", required=True)
+    outpace.add_argument("--period-end", required=True)
+    outpace.add_argument("--require", action="append", default=[], help="Required log type")
 
     return parser
 
@@ -69,6 +80,23 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         sys.stdout.write(dump_json(result))
         return 0
+
+    if args.command == "outpace":
+        try:
+            ensure_outpace()
+            evidence = read_export(
+                Path(args.export),
+                reader=CLOUD_READER if args.reader == "cloud" else IDP_READER,
+                source=args.source,
+                system=args.system,
+                period={"start": args.period_start, "end": args.period_end},
+                required_log_types=args.require,
+            )
+        except PinError as exc:
+            sys.stdout.write(dump_json({"reading_state": "inconclusive", "error": str(exc)}))
+            return 2
+        sys.stdout.write(dump_json(evidence))
+        return 0 if evidence["reading_state"] == "complete_for_declared_scope" else 1
 
     parser.error(f"unknown command {args.command}")
     return 2

@@ -24,6 +24,7 @@ file.
      .gitignore
      .github/
      security/
+     admission/
      .gitleaks.toml
      .semgrepignore
      .gitattributes

@@ -1,0 +1,46 @@
+{
+  "records": [
+    {
+      "time": "2026-12-01T11:00:00Z",
+      "category": "SignInLogs",
+      "properties": {
+        "id": "lab-entra-signin-0001",
+        "userPrincipalName": "analyst@lab.example",
+        "ipAddress": "203.0.113.30",
+        "status": { "errorCode": 0 },
+        "location": { "countryOrRegion": "XA" },
+        "appDisplayName": "Lab Portal",
+        "thread.run_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "time": "2026-12-01T11:05:00Z",
+      "category": "ServicePrincipalSignInLogs",
+      "properties": {
+        "id": "lab-entra-signin-0002",
+        "servicePrincipalName": "lab-deploy-app",
+        "ipAddress": "203.0.113.30",
+        "status": { "errorCode": 0 }
+      }
+    },
+    {
+      "time": "2026-12-01T11:06:00Z",
+      "category": "ManagedIdentitySignInLogs",
+      "properties": {
+        "id": "lab-entra-signin-0003",
+        "servicePrincipalId": "11111111-2222-3333-4444-555555555555",
+        "status": { "errorCode": 0 }
+      }
+    },
+    {
+      "time": "2026-12-01T11:07:00Z",
+      "category": "NonInteractiveUserSignInLogs",
+      "properties": {
+        "id": "lab-entra-signin-0004",
+        "userPrincipalName": "analyst@lab.example",
+        "ipAddress": "198.51.100.40",
+        "status": { "errorCode": 0 }
+      }
+    }
+  ]
+}

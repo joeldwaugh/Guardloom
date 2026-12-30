@@ -8,7 +8,7 @@ Guardloom's own code is Apache-2.0. Guardloom's prose and documentation are CC B
 
 | Project | Publisher | License read from the repository | Use in Guardloom |
 |---|---|---|---|
-| [outpace](https://github.com/kkmookhey/outpace) | KK Mookhey / Network Intelligence | Apache-2.0 for code and skills (`LICENSE`). README and indicator folder: indicator data CC BY 4.0. | Perimeter indicators, `hunt.py`, report lint. Not vendored. CC BY 4.0 indicator data needs attribution if copied into docs. |
+| [outpace](https://github.com/kkmookhey/outpace) | KK Mookhey / Network Intelligence | Apache-2.0 for code and skills (`LICENSE`). README and indicator folder: indicator data CC BY 4.0. | Pinned v1.1.1 lab CLIs (`cloud_log_read.py`, `idp_log_read.py`, `cite_check.py`) for synthetic lab data only. Not vendored. CC BY 4.0 indicator data needs attribution if copied into docs. |
 | [OpenCanary](https://github.com/thinkst/opencanary) | Thinkst Applied Research | BSD-3-Clause (`LICENSE`) | Internal tripwires. Config only in this repo. |
 | [Cowrie](https://github.com/cowrie/cowrie) | Upi Tamminen, Michel Oosterhof | BSD-3-Clause (`LICENSE.rst`; GitHub SPDX is NOASSERTION because the file is reStructuredText). `REUSE.toml` marks files BSD-3-Clause. | Planned SSH/Telnet honeypot. Not vendored. |
 | [Strix](https://github.com/usestrix/strix) | OmniSecure Inc. | Apache-2.0 (`LICENSE`) | Planned Project 8B engine. Not vendored. |

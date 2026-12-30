@@ -1,0 +1,2 @@
+{"eventVersion":"1.10","eventTime":"2026-12-01T10:00:00Z","eventID":"lab-cloudtrail-0001","eventName":"ConsoleLogin","eventSource":"signin.amazonaws.com","eventCategory":"Management","readOnly":true,"sourceIPAddress":"203.0.113.10","userIdentity":{"type":"IAMUser","arn":"arn:aws:iam::111122223333:user/lab-analyst","accessKeyId":"AKIALABEXAMPLE0001"}}
+{not-json

@@ -1,0 +1,23 @@
+[
+  {
+    "uuid": "lab-okta-0001",
+    "published": "2026-12-01T12:00:00.000Z",
+    "eventType": "user.session.start",
+    "actor": { "type": "User", "alternateId": "analyst@lab.example" },
+    "client": {
+      "ipAddress": "203.0.113.50",
+      "geographicalContext": { "country": "XC" }
+    },
+    "outcome": { "result": "SUCCESS" },
+    "thread.run_id": "cccccccccccccccccccccccccccccccc"
+  },
+  {
+    "uuid": "lab-okta-0002",
+    "published": "2026-12-01T12:02:00.000Z",
+    "eventType": "user.authentication.sso",
+    "actor": { "type": "User", "alternateId": "analyst@lab.example" },
+    "client": { "ipAddress": "203.0.113.50" },
+    "outcome": { "result": "SUCCESS" },
+    "gen_ai.run.id": "dddddddddddddddddddddddddddddddd"
+  }
+]

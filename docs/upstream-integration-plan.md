@@ -21,7 +21,7 @@ Any upstream issue or pull request needs Joel's approval before it is sent.
 
 | Project | Repository | License verified 29 Dec 2026 | Path |
 |---|---|---|---|
-| outpace | [kkmookhey/outpace](https://github.com/kkmookhey/outpace) | `LICENSE` is Apache-2.0. README: "Apache-2.0 code, CC BY 4.0 indicators". Indicator folder states CC BY 4.0. | Call `hunt.py` and report lint. Load indicators with attribution. Do not vendor. Offer generic exports upstream later. |
+| outpace | [kkmookhey/outpace](https://github.com/kkmookhey/outpace) | `LICENSE` is Apache-2.0. README: "Apache-2.0 code, CC BY 4.0 indicators". Indicator folder states CC BY 4.0. | Call pinned v1.1.1 lab readers for synthetic data. `hunt.py` and report lint stay planned. Do not vendor. Offer generic exports upstream later. |
 | OpenCanary | [thinkst/opencanary](https://github.com/thinkst/opencanary) | `LICENSE` is BSD 3-Clause, copyright Thinkst Applied Research. GitHub SPDX: BSD-3-Clause. | First-choice tripwire. This repo ships config only. |
 | Cowrie | [cowrie/cowrie](https://github.com/cowrie/cowrie) | GitHub SPDX is `NOASSERTION` because the license file is `LICENSE.rst`. That file is BSD-3-Clause (copyright Upi Tamminen, Michel Oosterhof). `REUSE.toml` marks package files BSD-3-Clause. | SSH/Telnet honeypot for later Lurethread work. Not started in this scaffold. |
 | Strix | [usestrix/strix](https://github.com/usestrix/strix) | `LICENSE` is Apache-2.0, copyright OmniSecure Inc. | Primary Project 8B engine, called upstream, isolated range only. |

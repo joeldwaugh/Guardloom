@@ -1,0 +1,27 @@
+{
+  "name": "outpace",
+  "version": "1.1.1",
+  "tag": "v1.1.1",
+  "commit": "17d99cef86b4b412ac58b25c921023dced4e52ab",
+  "repository": "https://github.com/kkmookhey/outpace",
+  "release": "https://github.com/kkmookhey/outpace/releases/tag/v1.1.1",
+  "sha256sums_url": "https://github.com/kkmookhey/outpace/releases/download/v1.1.1/SHA256SUMS",
+  "sha256sums_sha256": "18c674fe942c2ad67e86860e4ef730770a3ec61bf708afee4b43120d76c666d8",
+  "skill_asset": "dfir-investigation.skill",
+  "skill_url": "https://github.com/kkmookhey/outpace/releases/download/v1.1.1/dfir-investigation.skill",
+  "skill_sha256": "5005aeddedf89e9a739c2d2ee6943790bd24416e7cb1748b87039e23409f9ede",
+  "tag_ref_url": "https://api.github.com/repos/kkmookhey/outpace/git/ref/tags/v1.1.1",
+  "scripts": {
+    "cloud_log_read.py": "59df9825bf8d9cd4f9d5b2c75f3e4e627050ff209add066e0783533ec2cd4fd3",
+    "idp_log_read.py": "75e3dbb2172b05cc669f7c8b26e63c1cf0551d9be2578353d4ef01a146dc5acb",
+    "cite_check.py": "3cb9dc4083529e08db7fcb010ccea711e3727d6983b55a1184d85bd95bc000f3",
+    "logio.py": "8c51536ce68d7d074e0d5c8ec1bb334f7200b3d44b8d6c6cb5bae79c31ba265d",
+    "mask.py": "6de90a4532b072881c5ee924bba1b78b6ab5225fdd90f8c6c005aaf67e69fa6c"
+  },
+  "reader_exit_codes": {
+    "0": "every file and line read and every record recognized",
+    "1": "a file, folder or line could not be read, or no record was recognized; 1 takes precedence over 3",
+    "2": "usage",
+    "3": "everything was read but some records were of an unknown kind, or carried no time zone"
+  }
+}

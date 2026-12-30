@@ -4,6 +4,7 @@ install:
 	python3 -m pip install -e '.[dev]'
 
 test:
+	python3 -c "from guardloom.outpace.pin import ensure_outpace; ensure_outpace()"
 	python3 -m pytest --junitxml=pytest.xml
 
 lint:
