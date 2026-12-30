@@ -6,6 +6,10 @@
 
 Guardloom is the Agentic SOC for [Holdthread: Secure Agentic Architecture](https://github.com/joeldwaugh/Agentic-AI-Control-Plane). It watches for agents that skip the control plane, for rogue or hijacked agents, and for outside agentic attacks, and it keeps defenders and builders focused on the vulnerabilities that matter.
 
+**THREAD Architecture names.** Public names are Wardthread, Proofthread, Chartthread, Guardloom, and Lurethread. Code names are `thread_ward`, `thread_proof`, `thread_chart`, `thread_loom`, and `thread_lure`. This repository keeps the public name Guardloom. The Python distribution is `thread-loom`. The import package is `thread_loom`. The previous import package `guardloom` remains as a compatibility alias: `guardloom.x` and `thread_loom.x` resolve to the same module object. `thread_lure` aliases `thread_loom.lurethread`. The `guardloom` CLI remains, and `thread-loom` is the new CLI. Schema `$id` values stay unchanged.
+
+Existing virtualenvs must uninstall `guardloom` before installing `thread-loom`.
+
 **Author:** Joel D. Waugh  
 **Status:** Days 31–60 scaffold. Runnable start, not a production SOC.  
 **Licence:** Dual-licensed. Prose and documentation are CC BY-NC 4.0. Code, policies, schemas, scripts, fixtures, and tests are Apache-2.0. See [LICENSE](LICENSE).
@@ -38,25 +42,29 @@ Related repositories:
 
 - Wardthread (Control Plane): [joeldwaugh/Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane)
 - Chartthread (Cyber Knowledge Graph): [joeldwaugh/Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph). Local graph work uses the Azure Cosmos DB for NoSQL emulator.
-- Proofthread lives in the Control Plane repository under `proofing-framework/` and `proofing-testbed/`.
+- Proofthread lives in the Control Plane repository under `proofing-framework/` and `proofing-testbed/`. Current Proofthread code lives at `proofing-testbed/src/thread_proof/`, with `proofing` aliases.
 
 THREAD Draft 0.1 has landed in Wardthread. Guardloom reads `gen_ai.run.id` on spans and audit records, the trusted token claim `thread.run_id`, the signed `gateway_audit_ref`, and the SaaS correlation marks `bound`, `shared_id`, and `inferred`. See [docs/thread-bypass.md](docs/thread-bypass.md).
 
 ## Quick start
 
 ```bash
+# Existing virtualenvs must uninstall guardloom first:
+# python3 -m pip uninstall guardloom
 python3 -m pip install -e '.[dev]'
 python3 -m pytest
 python3 -m ruff check src tests
-python3 -m guardloom bypass \
+python3 -m thread_loom bypass \
   --gateway fixtures/bypass/gateway-audit.jsonl \
   --otel fixtures/bypass/otel-spans.jsonl \
   --hostnet fixtures/bypass/host-network.jsonl \
   --saas fixtures/bypass/saas-registry.json \
   --gateway-key fixtures/bypass/gateway-public.pem
-python3 -m guardloom lurethread --events fixtures/lurethread/decoy-events.jsonl
-python3 -m guardloom pentest --manifest pentest/sample-manifest.yaml
+python3 -m thread_loom lurethread --events fixtures/lurethread/decoy-events.jsonl
+python3 -m thread_loom pentest --manifest pentest/sample-manifest.yaml
 ```
+
+`python3 -m guardloom` and the `guardloom` CLI remain as compatibility aliases.
 
 The bypass command exits 1 when findings exist. That is expected on the sample fixtures, which include governed traffic and planted bypasses.
 

@@ -11,5 +11,5 @@ venv="${PYTHON_AUDIT_VENV:-$root/.tools/audit-venv}"
 python3 -m venv "$venv"
 "$venv/bin/pip" install -q --upgrade pip
 "$venv/bin/pip" install -q -e "$root[dev]"
-"$venv/bin/pip" freeze | grep -v '^-e ' | grep -v '^guardloom==' >"$out"
+"$venv/bin/pip" freeze | grep -v '^-e ' | grep -v '^thread-loom==' | grep -v '^guardloom==' | grep -v '^thread-loom @' | grep -v '^guardloom @' >"$out"
 echo "wrote $out"

@@ -1,3 +1,3 @@
-from guardloom.cli import main
+from thread_loom.cli import main
 
 raise SystemExit(main())

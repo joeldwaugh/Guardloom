@@ -19,13 +19,14 @@ The CI workflow runs on every pull request, on every push to `main`, on pushes t
 
 The **security-scan** workflow runs on every pull request, on every push to `main`, weekly, and when started by hand. The **scorecard** workflow runs on the same events and publishes results only from `main`. Neither is a required check yet. Read [docs/security-scanning.md](docs/security-scanning.md) before citing a finding count.
 
-It lints the workflow files with zizmor, then runs Ruff and pytest.
+It lints the workflow files with zizmor, then runs Ruff, pytest, and a clean wheel install.
 
 | Job | What it runs | Artifact |
 |---|---|---|
 | zizmor | offline zizmor 1.34.0 audit of `.github/workflows` | `zizmor-results` |
 | lint | `ruff check` and `ruff format --check` | `lint-results` |
 | pytest | the Guardloom pytest suite, with JUnit XML | `pytest-results` |
+| package | builds the `thread-loom` wheel and sdist, installs the wheel in a clean virtualenv, and runs old and new imports plus both CLIs | `package-results` |
 | CI summary | combined counts for the commit | `ci-summary` |
 
 The security-scan workflow writes these 90-day artifacts: `codeql-results`, `semgrep-results`, `bandit-results`, `osv-scanner-results`, `pip-audit-results`, `dependency-review-results`, `gitleaks-results`, `gitleaks-history-results`, `trivy-results`, `hadolint-results`, `language-coverage-results`, `issue-sync-results`, and `security-scan-summary`. The scorecard workflow writes `scorecard-results`. The `language-coverage` job fails when a new language or package manifest has no entry in `security/language-coverage.yml`. The `findings-to-issues` job runs the issue-sync unit tests on every security-scan, dry-runs the root-cause mapping, and writes Issues only when the repository variable `SECURITY_ISSUES_ENABLED` is `true`.
@@ -42,8 +43,10 @@ Machine-readable files in the artifacts:
 ## How to run the same checks locally
 
 ```sh
+# Existing virtualenvs must uninstall guardloom first:
+# python3 -m pip uninstall guardloom
 python3 -m pip install -e '.[dev]'
-python3 -c "from guardloom.outpace.pin import ensure_outpace; ensure_outpace()"
+python3 -c "from thread_loom.outpace.pin import ensure_outpace; ensure_outpace()"
 python3 -m ruff check src tests
 python3 -m ruff format --check src tests
 python3 -m pytest --junitxml=pytest.xml

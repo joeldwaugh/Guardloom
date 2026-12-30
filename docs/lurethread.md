@@ -25,7 +25,7 @@ Approved scope (Holdthread, 29 December 2026): internal tripwires and decoy MCP 
 
 Decoy hits grade detections. They measure whether the behavioral lane saw the same actor. They are evaluation labels. They are not baseline training data. Decoy traffic is excluded from the baseline.
 
-The grader in `guardloom.lurethread.grader` sets `training_use=evaluation_only` and `baseline_training=false` on every decoy event.
+The grader in `thread_loom.lurethread.grader` (also `guardloom.lurethread.grader` and `thread_lure.grader`) sets `training_use=evaluation_only` and `baseline_training=false` on every decoy event.
 
 ### OpenCanary
 
@@ -61,5 +61,5 @@ If a decoy MCP tool is called:
 ### Sample events
 
 ```bash
-python3 -m guardloom lurethread --events fixtures/lurethread/decoy-events.jsonl
+python3 -m thread_loom lurethread --events fixtures/lurethread/decoy-events.jsonl
 ```

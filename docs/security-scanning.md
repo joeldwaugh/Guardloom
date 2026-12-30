@@ -146,7 +146,7 @@ says which scanners to add. It also opens or updates one
 
 Today the map covers Python, GitHub Actions, Open Policy Agent (Rego),
 Shell, and Makefile. Guardloom's languages are Python and Rego. The
-labs-only pentest policy is package `guardloom.pentest`. **Rego is outside
+labs-only pentest policy is package `guardloom.pentest`. The Python implementation lives under `src/thread_loom/`. **Rego is outside
 CodeQL's coverage.** A fixture under
 `security/fixtures/language-coverage/uncovered-rust/` proves that adding a
 `Cargo.toml` and `.rs` file trips the guard. That fixture is ignored by the

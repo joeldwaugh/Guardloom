@@ -19,7 +19,7 @@ from typing import Any
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.serialization import load_pem_public_key
 
-from guardloom.bypass.fields import RUN_ID_ATTR, valid_workflow_id
+from thread_loom.bypass.fields import RUN_ID_ATTR, valid_workflow_id
 
 REQUIRED_FIELDS = (
     "audit_id",

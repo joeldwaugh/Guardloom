@@ -1,6 +1,6 @@
 [
-  {"number": 10, "state": "open", "labels": [{"name": "security"}], "body": "security-finding-fingerprint: bandit|B103|src/guardloom/example.py|10\n"},
-  {"number": 11, "state": "open", "labels": [{"name": "security"}], "body": "security-finding-fingerprint: codeql|py/overly-permissive-file|src/guardloom/example.py|10\n"},
+  {"number": 10, "state": "open", "labels": [{"name": "security"}], "body": "security-finding-fingerprint: bandit|B103|src/thread_loom/example.py|10\n"},
+  {"number": 11, "state": "open", "labels": [{"name": "security"}], "body": "security-finding-fingerprint: codeql|py/overly-permissive-file|src/thread_loom/example.py|10\n"},
   {"number": 12, "state": "open", "labels": [{"name": "security"}], "body": "security-finding-fingerprint: gitleaks|generic-api-key|fixtures/bypass/gateway-public.pem|1\n"},
   {"number": 13, "state": "open", "labels": [{"name": "security"}], "body": "security-finding-fingerprint: osv-scanner|GHSA-aaaa-bbbb-cccc|examplepkg==1.0.0|0\n"},
   {"number": 14, "state": "open", "labels": [{"name": "security"}], "body": "security-finding-fingerprint: osv-scanner|CVE-2026-1001|ci-results/osv-scanner/requirements-resolved.txt|1\n"},
