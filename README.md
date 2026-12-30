@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/joeldwaugh/Guardloom/actions/workflows/ci.yml/badge.svg)](https://github.com/joeldwaugh/Guardloom/actions/workflows/ci.yml)
 [![security-scan](https://github.com/joeldwaugh/Guardloom/actions/workflows/security-scan.yml/badge.svg)](https://github.com/joeldwaugh/Guardloom/actions/workflows/security-scan.yml)
+[![scorecard](https://github.com/joeldwaugh/Guardloom/actions/workflows/scorecard.yml/badge.svg)](https://github.com/joeldwaugh/Guardloom/actions/workflows/scorecard.yml)
 
 Guardloom is the Agentic SOC for [Holdthread: Secure Agentic Architecture](https://github.com/joeldwaugh/Agentic-AI-Control-Plane). It watches for agents that skip the control plane, for rogue or hijacked agents, and for outside agentic attacks, and it keeps defenders and builders focused on the vulnerabilities that matter.
 

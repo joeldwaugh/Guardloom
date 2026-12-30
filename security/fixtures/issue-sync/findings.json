@@ -1,0 +1,19 @@
+[
+  {"tool": "bandit", "id": "B103", "path": "src/guardloom/example.py", "line": 10, "severity": "high", "baselined": true, "justification": "Fixture: nearby chmod lines are one root cause."},
+  {"tool": "bandit", "id": "B103", "path": "src/guardloom/example.py", "line": 11, "severity": "high", "baselined": true, "justification": "Fixture: nearby chmod lines are one root cause."},
+  {"tool": "bandit", "id": "B103", "path": "src/guardloom/example.py", "line": 12, "severity": "high", "baselined": true, "justification": "Fixture: nearby chmod lines are one root cause."},
+  {"tool": "codeql", "id": "py/overly-permissive-file", "path": "src/guardloom/example.py", "line": 10, "severity": "high", "baselined": true, "justification": "Fixture: nearby chmod lines are one root cause."},
+  {"tool": "codeql", "id": "py/overly-permissive-file", "path": "src/guardloom/example.py", "line": 12, "severity": "high", "baselined": true, "justification": "Fixture: nearby chmod lines are one root cause."},
+  {"tool": "gitleaks", "id": "generic-api-key", "path": "fixtures/bypass/gateway-public.pem", "line": 1, "severity": "high", "baselined": true, "secret": true, "justification": "False positive: gateway-public.pem is a public verification key, not a private key or live secret."},
+  {"tool": "trivy-config", "id": "DS-0002", "path": "Dockerfile.example", "line": 0, "severity": "high", "baselined": true, "justification": "Fixture: Dockerfile root findings collapse to one issue."},
+  {"tool": "trivy-config", "id": "DS-0002", "path": "Dockerfile.example", "line": 1, "severity": "high", "baselined": true, "justification": "Fixture: Dockerfile root findings collapse to one issue."},
+  {"tool": "pip-audit", "id": "PYSEC-2026-1001", "path": "examplepkg==1.0.0", "line": 0, "severity": "high", "message": "examplepkg==1.0.0 PYSEC-2026-1001 aliases=['GHSA-aaaa-bbbb-cccc', 'CVE-2026-1001']", "justification": "Unfixed upstream"},
+  {"tool": "osv-scanner", "id": "GHSA-aaaa-bbbb-cccc", "path": "examplepkg==1.0.0", "line": 0, "severity": "critical", "message": "examplepkg@1.0.0 GHSA-aaaa-bbbb-cccc aliases=['CVE-2026-1001', 'PYSEC-2026-1001']", "justification": "Unfixed upstream"},
+  {"tool": "pip-audit", "id": "PYSEC-2026-1002", "path": "examplepkg==1.0.0", "line": 0, "severity": "high", "message": "examplepkg==1.0.0 PYSEC-2026-1002 aliases=['CVE-2026-1002', 'GHSA-dddd-eeee-ffff']", "justification": "Unfixed upstream"},
+  {"tool": "osv-scanner", "id": "GHSA-dddd-eeee-ffff", "path": "examplepkg==1.0.0", "line": 0, "severity": "medium", "message": "examplepkg@1.0.0 GHSA-dddd-eeee-ffff aliases=['CVE-2026-1002', 'PYSEC-2026-1002']", "justification": "Unfixed upstream"},
+  {"tool": "scorecard", "id": "BranchProtectionID", "path": "no file associated with this alert", "line": 1, "severity": "high"},
+  {"tool": "scorecard", "id": "CodeReviewID", "path": "no file associated with this alert", "line": 1, "severity": "high"},
+  {"tool": "scorecard", "id": "MaintainedID", "path": "no file associated with this alert", "line": 1, "severity": "high"},
+  {"tool": "semgrep", "id": "python.lang.security.use-defused-xml-parse.use-defused-xml-parse", "path": ".github/scripts/write-summary.py", "line": 15, "severity": "medium", "baselined": true, "justification": "The XML is pytest JUnit produced by this repository's own CI job, not untrusted third-party input."},
+  {"tool": "codeql", "id": "py/incomplete-url-substring-sanitization", "path": "tests/test_cli.py", "line": 27, "severity": "high", "message": "GitHub alert severity high", "justification": ""}
+]
