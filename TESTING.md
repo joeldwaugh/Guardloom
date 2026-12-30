@@ -43,6 +43,7 @@ Machine-readable files in the artifacts:
 
 ```sh
 python3 -m pip install -e '.[dev]'
+python3 -c "from guardloom.outpace.pin import ensure_outpace; ensure_outpace()"
 python3 -m ruff check src tests
 python3 -m ruff format --check src tests
 python3 -m pytest --junitxml=pytest.xml

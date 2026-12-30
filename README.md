@@ -31,7 +31,8 @@ This scaffold includes:
 | Bypass detector | Ingests Wardthread gateway audit events, OTel spans, and host/network telemetry. Flags agent or LLM-API activity with no matching signed gateway record, a missing THREAD workflow ID, or a mismatched one. `inferred` SaaS correlation is lower confidence. |
 | Lurethread starter | OpenCanary config for internal tripwires, decoy MCP Tool Cards, and a grader. Internal touches are high-fidelity. Decoy hits are evaluation-only. |
 | Project 8B stub | Signed engagement-manifest schema bound to a THREAD workflow ID, labs-only policy, and a validator. Exploitation is not implemented and is not run. |
-| Docs | Architecture, codename map, upstream integration plan, Lurethread notes, pentest notes, and isolated-range requirements. |
+| outpace lab lane | Pinned v1.1.1 readers for synthetic CloudTrail, Entra, and Okta lab exports. Lab design work, not deployed. |
+| Docs | Architecture, codename map, upstream integration plan, Lurethread notes, pentest notes, isolated-range requirements, and the outpace lab lane. |
 
 Related repositories:
 
@@ -67,6 +68,7 @@ The bypass command exits 1 when findings exist. That is expected on the sample f
 | [docs/thread-bypass.md](docs/thread-bypass.md) | THREAD field wiring, gateway audit shape, and scaffold questions 1–3 |
 | [TESTING.md](TESTING.md) | How to verify published test counts against a CI run |
 | [docs/security-scanning.md](docs/security-scanning.md) | Security-scan workflow, gate policy, language coverage, and triage |
+| [docs/outpace-lab.md](docs/outpace-lab.md) | Pinned outpace v1.1.1 lab adapter, admission record, and reading states |
 | [docs/codename-map.md](docs/codename-map.md) | Holdthread, Wardthread, Proofthread, Chartthread, Guardloom, Lurethread, THREAD |
 | [docs/upstream-integration-plan.md](docs/upstream-integration-plan.md) | Call-upstream plan with licenses verified from each repository |
 | [docs/lurethread.md](docs/lurethread.md) | Internal tripwires, decoy MCP tools, grading rules |
@@ -85,7 +87,7 @@ The bypass command exits 1 when findings exist. That is expected on the sample f
 **Called or planned upstream, not vendored**
 
 - OpenCanary and Cowrie for deception sensors
-- outpace for perimeter indicators and report lint
+- outpace v1.1.1 lab readers for synthetic CloudTrail, Entra, and Okta exports; perimeter indicators and report lint remain planned
 - Strix, pentest-ai, and RedAmon as testing engines
 - DefectDojo for finding import and tracking
 - Chartthread for coverage and blast radius

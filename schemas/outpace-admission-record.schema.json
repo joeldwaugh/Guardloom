@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/joeldwaugh/Guardloom/schemas/outpace-admission-record.schema.json",
+  "title": "outpace lab admission record",
+  "description": "Manual admission of a pinned outpace release for synthetic lab data only. The Control Plane proofing-testbed admission-record schema is for bundle artifacts and does not fit this lab pin.",
+  "type": "object",
+  "required": [
+    "record_version",
+    "artifact",
+    "version",
+    "tag",
+    "commit",
+    "tier",
+    "review",
+    "scope",
+    "checksums",
+    "known_risks",
+    "re_review_trigger",
+    "licenses",
+    "decision",
+    "recorded_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "record_version": { "const": "0.1.0" },
+    "artifact": { "const": "outpace" },
+    "version": { "type": "string", "minLength": 1 },
+    "tag": { "type": "string", "minLength": 1 },
+    "commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+    "tier": { "const": "T1" },
+    "review": {
+      "type": "object",
+      "required": ["kind", "approved_by", "approved_on"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "manual" },
+        "approved_by": { "type": "string", "minLength": 1 },
+        "approved_on": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+      }
+    },
+    "scope": { "const": "synthetic lab data only" },
+    "checksums": {
+      "type": "object",
+      "required": ["sha256sums_sha256", "skill_sha256", "scripts"],
+      "additionalProperties": false,
+      "properties": {
+        "sha256sums_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "skill_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "scripts": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        }
+      }
+    },
+    "known_risks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "re_review_trigger": { "const": "any version change" },
+    "licenses": {
+      "type": "object",
+      "required": ["code", "indicators", "publisher"],
+      "additionalProperties": false,
+      "properties": {
+        "code": { "const": "Apache-2.0" },
+        "indicators": { "const": "CC BY 4.0" },
+        "publisher": { "type": "string", "minLength": 1 }
+      }
+    },
+    "decision": { "enum": ["allow", "deny"] },
+    "recorded_at": { "type": "string", "format": "date-time" }
+  }
+}

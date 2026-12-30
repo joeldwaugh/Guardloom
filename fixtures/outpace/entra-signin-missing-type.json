@@ -1,0 +1,15 @@
+{
+  "records": [
+    {
+      "time": "2026-12-01T11:00:00Z",
+      "category": "SignInLogs",
+      "properties": {
+        "id": "lab-entra-signin-partial",
+        "userPrincipalName": "analyst@lab.example",
+        "ipAddress": "203.0.113.30",
+        "status": { "errorCode": 0 },
+        "appDisplayName": "Lab Portal"
+      }
+    }
+  ]
+}
