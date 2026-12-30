@@ -15,7 +15,7 @@ sync = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(sync)
 
 FIXTURE = Path(__file__).resolve().parents[2] / "security/fixtures/issue-sync"
-CODE_GROUP = "code|overly-permissive-file|src/guardloom/example.py|10-12"
+CODE_GROUP = "code|overly-permissive-file|src/thread_loom/example.py|10-12"
 
 
 def load_findings() -> list[dict]:
@@ -190,6 +190,30 @@ class MigrationTests(unittest.TestCase):
         row = next(item for item in plan["mapping"] if item["issue"] == 10)
         self.assertEqual(row["action"], "keep-canonical")
         self.assertNotEqual(row["action"], "close-not-gate-high")
+
+    def test_path_migration_keeps_moved_example_issue(self):
+        rows = load_findings()
+        groups = sync.group_findings(rows, fetch_osv=False)
+        issues = [
+            {
+                "number": 10,
+                "state": "open",
+                "labels": [{"name": "security"}],
+                "body": "security-finding-fingerprint: code|overly-permissive-file|src/guardloom/example.py|10-12\n",
+            }
+        ]
+        plan = sync.migration_plan(issues, groups, rows)
+        row = next(item for item in plan["mapping"] if item["issue"] == 10)
+        self.assertEqual(row["action"], "keep-canonical")
+        self.assertEqual(
+            plan["canonical_for_group"]["code|overly-permissive-file|src/thread_loom/example.py|10-12"],
+            10,
+        )
+        summary = sync.dry_run_summary(issues, groups, plan)
+        self.assertEqual(summary["created"], len(groups) - 1)
+        self.assertEqual(summary["updated"], 1)
+        self.assertEqual(summary["closed"], 0)
+        self.assertEqual(summary["reopened"], 0)
 
 
 if __name__ == "__main__":

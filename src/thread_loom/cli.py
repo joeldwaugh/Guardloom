@@ -6,12 +6,12 @@ import argparse
 import sys
 from pathlib import Path
 
-from guardloom.bypass.detector import detect_bypasses, load_public_key
-from guardloom.io import dump_json, load_json, load_jsonl
-from guardloom.lurethread.grader import grade_decoy_events
-from guardloom.outpace.adapter import CLOUD_READER, IDP_READER, read_export
-from guardloom.outpace.pin import PinError, ensure_outpace
-from guardloom.pentest.manifest import ManifestError, validate_manifest_file
+from thread_loom.bypass.detector import detect_bypasses, load_public_key
+from thread_loom.io import dump_json, load_json, load_jsonl
+from thread_loom.lurethread.grader import grade_decoy_events
+from thread_loom.outpace.adapter import CLOUD_READER, IDP_READER, read_export
+from thread_loom.outpace.pin import PinError, ensure_outpace
+from thread_loom.pentest.manifest import ManifestError, validate_manifest_file
 
 
 def _build_parser() -> argparse.ArgumentParser:

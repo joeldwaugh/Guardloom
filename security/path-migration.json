@@ -1,0 +1,9 @@
+{
+  "comment": "Map finding paths after the Guardloom package move so issue sync updates existing Issues instead of opening duplicates.",
+  "prefixes": [
+    {
+      "from": "src/guardloom/",
+      "to": "src/thread_loom/"
+    }
+  ]
+}

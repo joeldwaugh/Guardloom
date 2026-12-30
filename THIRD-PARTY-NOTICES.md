@@ -29,7 +29,7 @@ Unlicensed repositories are avoided.
 
 | Project | Repository | Notes |
 |---|---|---|
-| Wardthread, Proofthread | [joeldwaugh/Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane) | Same dual license. THREAD Draft 0.1 (`thread-spec.md`, CC BY-NC 4.0) and the proofing-testbed gateway, span, and audit-ref code (Apache-2.0) at commit `bdb4739`. Guardloom consumes those field names and the published audit-ref contract. It does not vendor the testbed. |
+| Wardthread, Proofthread | [joeldwaugh/Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane) | Same dual license. THREAD Draft 0.1 (`thread-spec.md`, CC BY-NC 4.0) and the proofing-testbed gateway, span, and audit-ref code (Apache-2.0) at commit `bdb4739`. Current Proofthread code lives at `proofing-testbed/src/thread_proof/`, with `proofing` aliases. Guardloom consumes those field names and the published audit-ref contract. It does not vendor the testbed. Guardloom's own implementation lives at `src/thread_loom/`, with `src/guardloom/` aliases. The pinned outpace adapter lives at `src/thread_loom/outpace/`. |
 | Chartthread | [joeldwaugh/Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) | Coverage and blast radius. Azure Cosmos DB for NoSQL emulator for local graph work. |
 
 ## Python packages

@@ -18,8 +18,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from guardloom.bypass.audit_ref import AuditRefError, structured_audit_ref, verify_audit_ref
-from guardloom.bypass.fields import (
+from thread_loom.bypass.audit_ref import AuditRefError, structured_audit_ref, verify_audit_ref
+from thread_loom.bypass.fields import (
     RUN_ID_ATTR,
     TOKEN_RUN_ID_CLAIM,
     activity_run_id,
@@ -28,7 +28,7 @@ from guardloom.bypass.fields import (
     lookup,
     valid_workflow_id,
 )
-from guardloom.timeutil import parse_timestamp, within_window
+from thread_loom.timeutil import parse_timestamp, within_window
 
 ALLOW_DECISIONS = {"allow", "approved"}
 DENY_DECISIONS = {"deny", "denied", "needs_approval", "escalate"}

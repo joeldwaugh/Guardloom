@@ -42,7 +42,7 @@ Unlicensed repositories are avoided. Guardloom does not vendor them, fork them, 
 
 | Component | Repository | Notes |
 |---|---|---|
-| Wardthread | [joeldwaugh/Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane) | Dual license matches this repo. THREAD Draft 0.1 is on `main` at `bdb4739`. Guardloom consumes `gen_ai.run.id`, `thread.run_id`, and signed `gateway_audit_ref` records. |
+| Wardthread | [joeldwaugh/Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane) | Dual license matches this repo. THREAD Draft 0.1 is on `main` at `bdb4739`. Current Proofthread code lives at `proofing-testbed/src/thread_proof/`, with `proofing` aliases. Guardloom consumes `gen_ai.run.id`, `thread.run_id`, and signed `gateway_audit_ref` records. |
 | Chartthread | [joeldwaugh/Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) | Graph queries for coverage and blast radius. Local runs use the Azure Cosmos DB for NoSQL emulator. |
 | Proofthread | Same Control Plane repository | Promotion gate for detections and graph changes. |
 

@@ -12,8 +12,8 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from guardloom.bypass.fields import TOKEN_RUN_ID_CLAIM, valid_workflow_id
-from guardloom.outpace.pin import PinError, ensure_outpace
+from thread_loom.bypass.fields import TOKEN_RUN_ID_CLAIM, valid_workflow_id
+from thread_loom.outpace.pin import PinError, ensure_outpace
 
 READER_TIMEOUT = 30
 CLOUD_READER = "cloud_log_read.py"

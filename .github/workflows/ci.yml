@@ -163,7 +163,7 @@ jobs:
         run: python -m pip install -e '.[dev]'
 
       - name: Fetch pinned outpace v1.1.1
-        run: python3 -c "from guardloom.outpace.pin import ensure_outpace; print(ensure_outpace())"
+        run: python3 -c "from thread_loom.outpace.pin import ensure_outpace; print(ensure_outpace())"
 
       - name: Test
         env:
@@ -203,6 +203,38 @@ jobs:
           retention-days: 90
           if-no-files-found: warn
 
+  package:
+    name: package
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Build wheel and sdist, then install the wheel cleanly
+        run: .github/scripts/run-package-check.sh
+        env:
+          RESULTS_DIR: ${{ github.workspace }}/ci-results/package
+
+      - name: Upload package results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-results
+          path: |
+            ci-results/package/counts.json
+            ci-results/package/checks.json
+            ci-results/package/*.txt
+            ci-results/package/dist
+          retention-days: 90
+          if-no-files-found: warn
+
   ci-summary:
     name: CI summary
     runs-on: ubuntu-24.04
@@ -211,6 +243,7 @@ jobs:
       - zizmor
       - lint
       - pytest
+      - package
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -227,6 +260,7 @@ jobs:
           ZIZMOR_RESULT: ${{ needs.zizmor.result }}
           LINT_RESULT: ${{ needs.lint.result }}
           PYTEST_RESULT: ${{ needs.pytest.result }}
+          PACKAGE_RESULT: ${{ needs.package.result }}
         run: |
           python3 .github/scripts/write-combined-summary.py \
             --commit "$COMMIT_SHA" \
@@ -236,9 +270,11 @@ jobs:
             --suite "zizmor" zizmor-results \
             --suite "lint" lint-results \
             --suite "pytest" pytest-results \
+            --suite "package" package-results \
             --job-result "zizmor" "$ZIZMOR_RESULT" \
             --job-result "lint" "$LINT_RESULT" \
-            --job-result "pytest" "$PYTEST_RESULT"
+            --job-result "pytest" "$PYTEST_RESULT" \
+            --job-result "package" "$PACKAGE_RESULT"
 
       - name: Upload combined summary
         if: always()

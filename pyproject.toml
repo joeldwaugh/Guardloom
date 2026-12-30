@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "guardloom"
+name = "thread-loom"
 version = "0.1.0"
 description = "Guardloom: Agentic SOC scaffold for Holdthread. Bypass detection, Lurethread tripwires, and Project 8B engagement controls."
 readme = "README.md"
@@ -24,12 +24,14 @@ dev = [
 
 [project.scripts]
 guardloom = "guardloom.cli:main"
+thread-loom = "thread_loom.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["thread_loom*", "guardloom*", "thread_lure*"]
 
 [tool.setuptools.package-data]
-guardloom = ["py.typed"]
+thread_loom = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -43,3 +45,6 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["thread_loom", "guardloom", "thread_lure"]
