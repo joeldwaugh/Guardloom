@@ -1,4 +1,12 @@
 {
   "comment": "Triaged findings only. Each entry has a one-line justification. Rules are not disabled globally.",
-  "findings": []
+  "findings": [
+    {
+      "tool": "semgrep",
+      "id": "python.lang.security.use-defused-xml-parse.use-defused-xml-parse",
+      "path": ".github/scripts/write-summary.py",
+      "line": 15,
+      "justification": "The XML is pytest JUnit produced by this repository's own CI job, not untrusted third-party input."
+    }
+  ]
 }
