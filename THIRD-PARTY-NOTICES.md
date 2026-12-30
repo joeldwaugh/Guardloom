@@ -59,6 +59,7 @@ These tools are called in CI. They are not vendored. Licenses were read from the
 | [actions/setup-python](https://github.com/actions/setup-python) | Workflow Python setup (`v7.1.0`) | MIT | GitHub |
 | [actions/upload-artifact](https://github.com/actions/upload-artifact) | 90-day CI artifacts (`v7.0.2`) | MIT | GitHub |
 | [actions/download-artifact](https://github.com/actions/download-artifact) | Combined summaries (`v8.0.2`) | MIT | GitHub |
+| [actions/cache](https://github.com/actions/cache) | Cache the verified outpace v1.1.1 archive in CI (`v6.1.0`) | MIT | GitHub |
 
 ## Marks
 
