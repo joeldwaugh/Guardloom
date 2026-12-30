@@ -1,0 +1,6 @@
+# Guardloom has no intentionally malicious fixtures that need a Semgrep
+# path exclusion. Benign fixtures stay in scope.
+
+# Local tool installs and CI output are not source.
+.tools/
+ci-results/

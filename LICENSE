@@ -23,6 +23,9 @@ file.
      Makefile
      .gitignore
      .github/
+     security/
+     .gitleaks.toml
+     .semgrepignore
 
    Policy files use the extensions .rego, .cedar, and .cedarschema.
    JSON Schema files use the suffix .schema.json.

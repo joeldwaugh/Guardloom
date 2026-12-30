@@ -36,7 +36,29 @@ Unlicensed repositories are avoided.
 
 `cryptography`, `jsonschema`, `PyYAML`, `pytest`, and `ruff` keep their own licenses. Check them before distributing a build.
 
-zizmor 1.34.0 is used in CI to audit workflow files. It is installed from the published release with a verified checksum. It is not vendored.
+## Security scanning tools
+
+These tools are called in CI. They are not vendored. Licenses were read from the publishers' repositories on 30 December 2026.
+
+| Component | Role | License | Attribution |
+|---|---|---|---|
+| [zizmor](https://github.com/zizmorcore/zizmor) | Offline lint of GitHub Actions workflows in CI (`v1.34.0`) | MIT | zizmor contributors |
+| [CodeQL Action](https://github.com/github/codeql-action) | SAST for Python and GitHub Actions (`v4.39.7`) | MIT | GitHub |
+| [Semgrep CE](https://github.com/semgrep/semgrep) | Pattern SAST in CI (`1.190.0`) with public registry rulesets | LGPL-2.1 | Semgrep contributors. Registry rules keep their publisher terms. |
+| [Bandit](https://github.com/PyCQA/bandit) | Python SAST in CI (`1.9.4`) | Apache-2.0 | PyCQA |
+| [OSV-Scanner](https://github.com/google/osv-scanner) and [osv-scanner-action](https://github.com/google/osv-scanner-action) | Dependency vulnerability scan (`v2.8.1`) | Apache-2.0 | Google LLC |
+| [pip-audit](https://github.com/pypa/pip-audit) | PyPI advisory scan of resolved extras (`2.10.1`) | Apache-2.0 | PyPA |
+| [dependency-review-action](https://github.com/actions/dependency-review-action) | Pull-request dependency review (`v5.0.1`) | MIT | GitHub |
+| [gitleaks](https://github.com/gitleaks/gitleaks) | Secret scan of diffs and weekly full history (`v8.30.1`) | MIT | Gitleaks contributors |
+| [Trivy](https://github.com/aquasecurity/trivy) and [trivy-action](https://github.com/aquasecurity/trivy-action) | Filesystem and config scan (`trivy-action v0.36.0`, Trivy `v0.77.0`) | Apache-2.0 | Aqua Security |
+| [hadolint](https://github.com/hadolint/hadolint) | Dockerfile lint (`v2.19.0`) | GPL-3.0 | Hadolint contributors. Called as an external program; not vendored. |
+| [OpenSSF Scorecard Action](https://github.com/ossf/scorecard-action) | Supply-chain posture scan (`v2.6.0`) | Apache-2.0 | OpenSSF |
+| [PyYAML](https://github.com/yaml/pyyaml) | Reads `security/language-coverage.yml` in the language-coverage job (`6.0.3`) | MIT | PyYAML contributors |
+| [Dependabot](https://docs.github.com/en/code-security/dependabot) | Weekly version updates for pip and GitHub Actions | GitHub service | GitHub |
+| [actions/checkout](https://github.com/actions/checkout) | Workflow checkout (`v7.0.1`) | MIT | GitHub |
+| [actions/setup-python](https://github.com/actions/setup-python) | Workflow Python setup (`v7.1.0`) | MIT | GitHub |
+| [actions/upload-artifact](https://github.com/actions/upload-artifact) | 90-day CI artifacts (`v7.0.2`) | MIT | GitHub |
+| [actions/download-artifact](https://github.com/actions/download-artifact) | Combined summaries (`v8.0.2`) | MIT | GitHub |
 
 ## Marks
 

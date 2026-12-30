@@ -1,0 +1,17 @@
+# Gitleaks configuration for Guardloom.
+# Path exclusions are limited to documented public fixtures.
+# Rules stay enabled globally.
+
+title = "Guardloom"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Documented public fixture paths, not production secrets."
+paths = [
+  # fixtures/bypass/gateway-public.pem is a public Ed25519 verification key
+  # used by the bypass detector sample command. It is not a private key,
+  # credential, or live secret.
+  '''fixtures/bypass/gateway-public\.pem$''',
+]

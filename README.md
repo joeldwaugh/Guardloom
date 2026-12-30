@@ -1,6 +1,7 @@
 # Guardloom
 
 [![CI](https://github.com/joeldwaugh/Guardloom/actions/workflows/ci.yml/badge.svg)](https://github.com/joeldwaugh/Guardloom/actions/workflows/ci.yml)
+[![security-scan](https://github.com/joeldwaugh/Guardloom/actions/workflows/security-scan.yml/badge.svg)](https://github.com/joeldwaugh/Guardloom/actions/workflows/security-scan.yml)
 
 Guardloom is the Agentic SOC for [Holdthread: Secure Agentic Architecture](https://github.com/joeldwaugh/Agentic-AI-Control-Plane). It watches for agents that skip the control plane, for rogue or hijacked agents, and for outside agentic attacks, and it keeps defenders and builders focused on the vulnerabilities that matter.
 
@@ -64,6 +65,7 @@ The bypass command exits 1 when findings exist. That is expected on the sample f
 | [docs/architecture.md](docs/architecture.md) | Guardloom architecture, telemetry joins, and maturity notes |
 | [docs/thread-bypass.md](docs/thread-bypass.md) | THREAD field wiring, gateway audit shape, and scaffold questions 1–3 |
 | [TESTING.md](TESTING.md) | How to verify published test counts against a CI run |
+| [docs/security-scanning.md](docs/security-scanning.md) | Security-scan workflow, gate policy, language coverage, and triage |
 | [docs/codename-map.md](docs/codename-map.md) | Holdthread, Wardthread, Proofthread, Chartthread, Guardloom, Lurethread, THREAD |
 | [docs/upstream-integration-plan.md](docs/upstream-integration-plan.md) | Call-upstream plan with licenses verified from each repository |
 | [docs/lurethread.md](docs/lurethread.md) | Internal tripwires, decoy MCP tools, grading rules |

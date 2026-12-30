@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 from guardloom.cli import main
@@ -22,9 +23,11 @@ def test_bypass_cli_reports_findings(capsys):
         ]
     )
     captured = capsys.readouterr()
+    payload = json.loads(captured.out)
+    destinations = [row.get("destination") for row in payload["findings"]]
     assert code == 1
-    assert "finding_count" in captured.out
-    assert "api.openai.com" in captured.out
+    assert payload["finding_count"] >= 1
+    assert any(destination == "api.openai.com" for destination in destinations)
 
 
 def test_pentest_cli_allows_lab_manifest(capsys):
