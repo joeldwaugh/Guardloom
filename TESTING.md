@@ -17,6 +17,8 @@ Each suite also writes its own job summary with the same commit SHA and counts.
 
 The CI workflow runs on every pull request, on every push to `main`, on pushes to `cursor/**` branches, and when started by hand with **Run workflow**.
 
+The **security-scan** workflow runs on every pull request, on every push to `main`, weekly, and when started by hand. Scorecard runs on pull requests as well as on `main`, the weekly schedule, and `workflow_dispatch`. It is not a required check yet. Read [docs/security-scanning.md](docs/security-scanning.md) before citing a finding count.
+
 It lints the workflow files with zizmor, then runs Ruff and pytest.
 
 | Job | What it runs | Artifact |
@@ -25,6 +27,8 @@ It lints the workflow files with zizmor, then runs Ruff and pytest.
 | lint | `ruff check` and `ruff format --check` | `lint-results` |
 | pytest | the Guardloom pytest suite, with JUnit XML | `pytest-results` |
 | CI summary | combined counts for the commit | `ci-summary` |
+
+The security-scan workflow writes these 90-day artifacts: `codeql-results`, `semgrep-results`, `bandit-results`, `osv-scanner-results`, `pip-audit-results`, `dependency-review-results`, `gitleaks-results`, `gitleaks-history-results`, `trivy-results`, `hadolint-results`, `scorecard-results`, `language-coverage-results`, and `security-scan-summary`. The `language-coverage` job fails when a new language or package manifest has no entry in `security/language-coverage.yml`. The `findings-to-issues` job runs on `main`, the weekly schedule, and `workflow_dispatch`.
 
 CI uses Python 3.12 and zizmor 1.34.0. The zizmor job runs with online audits off. Artifacts are kept for 90 days.
 

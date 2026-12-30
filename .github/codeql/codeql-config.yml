@@ -1,0 +1,8 @@
+name: CodeQL security-extended
+
+queries:
+  - uses: security-extended
+
+# Guardloom has no intentionally malicious fixtures that need a CodeQL
+# path exclusion. Benign fixtures stay in scope. Rego policy files are
+# outside CodeQL's language coverage; see security/language-coverage.yml.

@@ -1,0 +1,83 @@
+# Checked-in scanner coverage map.
+# The language-coverage CI check fails when a detected language or package
+# manifest is missing from this file. Add the scanners, then add the entry.
+#
+# Guardloom languages are Python and Rego (policy package guardloom.pentest).
+# GitHub linguist reports Python and Open Policy Agent for .rego files.
+# File detection also finds GitHub Actions, Shell, Makefile, and pyproject.toml.
+# Rego is outside CodeQL's coverage.
+
+languages:
+  Python:
+    scanners: [codeql, semgrep, bandit]
+    manifests: [pyproject.toml]
+    notes: CodeQL language python. Semgrep p/python and p/owasp-top-ten. Bandit for Python AST.
+  GitHub Actions:
+    scanners: [codeql, semgrep, zizmor]
+    manifests: [.github/workflows]
+    notes: CodeQL language actions. Semgrep p/github-actions. zizmor lints workflows.
+  Open Policy Agent:
+    scanners: []
+    manifests: []
+    notes: Out of CodeQL scope. Guardloom's labs-only pentest policy is package guardloom.pentest in policies/labs-only-pentest.rego. CodeQL does not analyze Rego.
+  Shell:
+    scanners: []
+    manifests: []
+    notes: CI helper scripts under .github/scripts. No dedicated shell SAST in this scaffold.
+  Makefile:
+    scanners: []
+    manifests: [Makefile]
+    notes: Build helper only. No package manifest and no dedicated scanner.
+
+manifests:
+  pyproject.toml:
+    scanners: [osv-scanner, pip-audit, dependency-review]
+    notes: No hashed lockfile yet. CI resolves extras into a temporary freeze for OSV-Scanner and pip-audit.
+  Makefile:
+    scanners: []
+
+# File and directory signals used by the detector. Keep this list aligned
+# with languages and manifests above.
+detect:
+  extensions:
+    .py: Python
+    .pyi: Python
+    .rego: Open Policy Agent
+    .sh: Shell
+    .bash: Shell
+    .rs: Rust
+    .go: Go
+    .js: JavaScript
+    .ts: TypeScript
+    .java: Java
+    .rb: Ruby
+  filenames:
+    Dockerfile: Dockerfile
+    docker-compose.yml: Docker Compose
+    docker-compose.yaml: Docker Compose
+    compose.yml: Docker Compose
+    compose.yaml: Docker Compose
+    Makefile: Makefile
+    pyproject.toml: Python
+    requirements.txt: Python
+    Pipfile: Python
+    Pipfile.lock: Python
+    poetry.lock: Python
+    uv.lock: Python
+    Cargo.toml: Rust
+    Cargo.lock: Rust
+    go.mod: Go
+    go.sum: Go
+    package.json: JavaScript
+    package-lock.json: JavaScript
+    pom.xml: Java
+    build.gradle: Java
+  directories:
+    .github/workflows: GitHub Actions
+    .github/actions: GitHub Actions
+
+ignore_paths:
+  - security/fixtures/
+  - .git/
+  - .tools/
+  - ci-results/
