@@ -29,12 +29,14 @@ Unlicensed repositories are avoided.
 
 | Project | Repository | Notes |
 |---|---|---|
-| Wardthread, Proofthread | [joeldwaugh/Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane) | Same dual license. Gateway audit and THREAD IDs. |
+| Wardthread, Proofthread | [joeldwaugh/Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane) | Same dual license. THREAD Draft 0.1 (`thread-spec.md`, CC BY-NC 4.0) and the proofing-testbed gateway, span, and audit-ref code (Apache-2.0) at commit `bdb4739`. Guardloom consumes those field names and the published audit-ref contract. It does not vendor the testbed. |
 | Chartthread | [joeldwaugh/Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) | Coverage and blast radius. Azure Cosmos DB for NoSQL emulator for local graph work. |
 
 ## Python packages
 
-`jsonschema`, `PyYAML`, `pytest`, and `ruff` keep their own licenses. Check them before distributing a build.
+`cryptography`, `jsonschema`, `PyYAML`, `pytest`, and `ruff` keep their own licenses. Check them before distributing a build.
+
+zizmor 1.34.0 is used in CI to audit workflow files. It is installed from the published release with a verified checksum. It is not vendored.
 
 ## Marks
 
@@ -45,4 +47,5 @@ OpenCanary and Thinkst names belong to Thinkst Applied Research. Cowrie, Strix, 
 Design constraints in this repository follow:
 
 - Joel D. Waugh, *Holdthread: Secure Agentic Architecture*, Draft 0.2, locked 29 December 2026
+- Joel D. Waugh, *THREAD: Trusted Human-Reviewed Enforcement for Agentic Defense*, Draft 0.1, 29 December 2026, design answers 30 December 2026
 - Joel D. Waugh, *Tightly Scoped Agentic Penetration Testing* (Project 8B), 29 December 2026

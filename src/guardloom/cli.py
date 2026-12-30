@@ -6,7 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from guardloom.bypass.detector import detect_bypasses
+from guardloom.bypass.detector import detect_bypasses, load_public_key
 from guardloom.io import dump_json, load_json, load_jsonl
 from guardloom.lurethread.grader import grade_decoy_events
 from guardloom.pentest.manifest import ManifestError, validate_manifest_file
@@ -24,6 +24,10 @@ def _build_parser() -> argparse.ArgumentParser:
     bypass.add_argument("--otel", required=True, help="OTel span JSONL")
     bypass.add_argument("--hostnet", required=True, help="Host/network telemetry JSONL")
     bypass.add_argument("--saas", help="Optional registered SaaS path JSON")
+    bypass.add_argument(
+        "--gateway-key",
+        help="Ed25519 public key PEM used to verify signed gateway_audit_ref objects",
+    )
     bypass.add_argument("--window", type=float, default=5.0, help="Correlation window in seconds")
 
     lure = sub.add_parser("lurethread", help="Grade Lurethread decoy events")
@@ -47,6 +51,7 @@ def main(argv: list[str] | None = None) -> int:
             load_jsonl(args.hostnet),
             saas_registry=saas,
             window_seconds=args.window,
+            gateway_public_key=load_public_key(args.gateway_key),
         )
         sys.stdout.write(dump_json({"finding_count": len(findings), "findings": findings}))
         return 1 if findings else 0

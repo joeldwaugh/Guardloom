@@ -17,6 +17,8 @@ def test_bypass_cli_reports_findings(capsys):
             str(ROOT / "fixtures" / "bypass" / "host-network.jsonl"),
             "--saas",
             str(ROOT / "fixtures" / "bypass" / "saas-registry.json"),
+            "--gateway-key",
+            str(ROOT / "fixtures" / "bypass" / "gateway-public.pem"),
         ]
     )
     captured = capsys.readouterr()

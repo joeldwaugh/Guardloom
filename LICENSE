@@ -35,6 +35,7 @@ file.
    CC BY-NC 4.0 applies to the prose, specifications, and documentation, that is:
 
      README.md
+     TESTING.md
      THIRD-PARTY-NOTICES.md
      docs/
      lurethread/*.md

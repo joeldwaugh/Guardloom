@@ -10,7 +10,7 @@ Approved agents check in at Wardthread. Guardloom compares what the estate actua
 
 ```text
 People and agents
-    -> Wardthread gateway (allow / deny / needs_approval) + THREAD workflow_id
+    -> Wardthread gateway (allow / deny / needs_approval) + THREAD gen_ai.run.id
         -> tools and enterprise systems
 
 Wardthread audit + OTel/OCSF  ----+
@@ -29,7 +29,8 @@ Guardloom
 
 - Gateway records are authoritative. Agent self-reports are not.
 - A missing verdict is not an allow.
-- Registered SaaS-hosted paths never cross the Wardthread gateway. They are checked against the platform audit record and still need a THREAD workflow ID, which may be inferred at ingest (Holdthread section 4.7).
+- Registered SaaS-hosted paths never cross the Wardthread gateway. They are checked against the platform audit record and still need a THREAD workflow ID. Correlation quality is `bound`, `shared_id`, or `inferred` (THREAD section 8 / Holdthread section 4.7). `inferred` is lower confidence.
+- The trusted workflow ID is the token claim `thread.run_id`. Spans and audit records carry `gen_ai.run.id`. Gateway decisions carry a signed `gateway_audit_ref`.
 - Chartthread stays at maturity M0 in this scaffold: reference graph, synthetic estate, no live telemetry layer. Chartthread currently runs against Azure Cosmos DB for NoSQL, including the emulator for local work. Guardloom does not write to the graph.
 
 ### Bypass detector (this scaffold)
@@ -41,15 +42,18 @@ Inputs:
 3. Host and network telemetry for LLM-API, MCP, and agent-runtime activity
 4. Optional registered SaaS path list
 
-Match order: `tool_call_id`, then `trace_id`+`span_id`, then `workflow_id` with destination and time window, then source host and destination.
+Match order: signed audit ID, then `gen_ai.tool.call.id`, then `trace_id`+`span_id`, then `gen_ai.run.id` with destination and time window, then source host and destination.
 
 A finding is raised when agent or LLM-API activity has:
 
-- no matching gateway allow record, or
+- no matching signed gateway allow record, or
 - a matching deny or unapproved record, or
-- no THREAD `workflow_id`, or
-- a `workflow_id` that disagrees with the gateway record, or
-- a registered SaaS path with no platform audit ID
+- no THREAD workflow ID (`thread.run_id` or `gen_ai.run.id`), or
+- a workflow ID that disagrees with the token copy or the gateway record, or
+- a registered SaaS path with no platform audit ID, or
+- SaaS correlation quality `inferred` (lower confidence)
+
+See [thread-bypass.md](thread-bypass.md) for the field map and the scaffold question answers.
 
 Benign non-agent traffic is ignored.
 

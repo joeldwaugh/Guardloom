@@ -3,18 +3,22 @@
   "$id": "https://github.com/joeldwaugh/Guardloom/schemas/bypass-finding.schema.json",
   "title": "Control-plane bypass finding",
   "type": "object",
-  "required": ["finding_id", "family", "severity", "source", "reasons", "summary"],
+  "required": ["finding_id", "family", "severity", "confidence", "source", "reasons", "summary"],
   "properties": {
     "finding_id": { "type": "string" },
     "family": { "const": "control_bypass" },
     "severity": { "type": "string" },
+    "confidence": { "enum": ["high", "medium", "low"] },
     "source": { "type": "string" },
     "reasons": {
       "type": "array",
       "items": { "type": "string" },
       "minItems": 1
     },
-    "summary": { "type": "string" }
+    "summary": { "type": "string" },
+    "gen_ai.run.id": { "type": ["string", "null"] },
+    "thread.run_id": { "type": ["string", "null"] },
+    "thread.correlation.quality": { "type": ["string", "null"] }
   },
   "additionalProperties": true
 }

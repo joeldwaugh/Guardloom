@@ -10,8 +10,8 @@ Names locked on 29 December 2026 in Holdthread Draft 0.2. Pair each name with it
 | **Chartthread** | Cyber Knowledge Graph. Switchboard and structured memory, not a data lake. | [github.com/joeldwaugh/Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) |
 | **Guardloom** | Agentic SOC. Bypass and rogue-agent detection, external agentic-attack defense, role queues. | This repository, [github.com/joeldwaugh/Guardloom](https://github.com/joeldwaugh/Guardloom) |
 | **Lurethread** | Honeypot and deception capability inside Guardloom. | `lurethread/` in this repository |
-| **THREAD** | Workflow ID and delegation-chain specification. | Planned in Project 7; Wardthread is adding workflow IDs and delegation chains |
+| **THREAD** | Workflow ID and delegation-chain specification. | [thread-spec.md](https://github.com/joeldwaugh/Agentic-AI-Control-Plane/blob/main/thread-spec.md) in the Control Plane repository |
 
 Existing repository names stay unchanged. The table is the mapping.
 
-THREAD is a specification name, not a conversation thread. `gen_ai.conversation.id` identifies a chat session. `workflow_id` identifies one unit of work across agents, tools, approvals, and SOC records.
+THREAD is a specification name, not a conversation thread. `gen_ai.conversation.id` identifies a chat session. The workflow ID identifies one unit of work across agents, tools, approvals, and SOC records. Spans and audit records carry it as `gen_ai.run.id`. The trusted token copy is `thread.run_id`.

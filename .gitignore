@@ -16,3 +16,6 @@ htmlcov/
 *.log
 .DS_Store
 out/
+ci-results/
+pytest.xml
+.tools/
