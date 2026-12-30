@@ -24,10 +24,10 @@ def test_bypass_cli_reports_findings(capsys):
     )
     captured = capsys.readouterr()
     payload = json.loads(captured.out)
-    destinations = {row.get("destination") for row in payload["findings"]}
+    destinations = [row.get("destination") for row in payload["findings"]]
     assert code == 1
     assert payload["finding_count"] >= 1
-    assert "api.openai.com" in destinations
+    assert any(destination == "api.openai.com" for destination in destinations)
 
 
 def test_pentest_cli_allows_lab_manifest(capsys):
