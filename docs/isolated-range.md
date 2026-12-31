@@ -26,11 +26,11 @@ Give agentic testing a disposable place to run without a path to production, OT,
 - Not a staging clone of production
 - Not a path for testing customer systems
 - Not a place to keep persistent attacker tooling after the window
-- Not a substitute for Wardthread identity and THREAD workflow IDs
+- Not a substitute for Wardthread identity and THREAD Run IDs
 
 ## Evidence
 
-Every run keeps the signed manifest, THREAD workflow ID, gateway decisions, network-boundary logs, and finding exports. Test traffic is tagged in a score record. Original alerts stay. Activity outside the engagement is escalated.
+Every run keeps the signed manifest, THREAD Run ID, gateway decisions, network-boundary logs, and finding exports. Test traffic is tagged in a score record. Original alerts stay. Activity outside the engagement is escalated.
 
 ## Open build choice
 

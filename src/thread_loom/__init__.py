@@ -1,4 +1,4 @@
-"""Guardloom: Agentic SOC scaffold for Holdthread."""
+"""Guardloom: Agentic SOC scaffold for THREAD Architecture."""
 
 from thread_loom._alias import install
 

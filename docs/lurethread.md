@@ -8,7 +8,7 @@ A tripwire is a fake service that no employee has a reason to use. A decoy MCP t
 
 ## Going deeper
 
-Approved scope (Holdthread, 29 December 2026): internal tripwires and decoy MCP tools first, then one external sensor. Delay techniques stay in the isolated lab.
+Approved scope (THREAD Architecture, 29 December 2026): internal tripwires and decoy MCP tools first, then one external sensor. Delay techniques stay in the isolated lab.
 
 ### Confidence by placement
 
@@ -47,7 +47,7 @@ If a decoy MCP tool is called:
 
 1. Treat captured content as hostile input.
 2. Pass SOC agents parsed, length-limited fields, never raw decoy output.
-3. If Wardthread saw the attempt, keep the THREAD workflow ID and drop autonomy one step.
+3. If Wardthread saw the attempt, keep the THREAD Run ID and drop autonomy one step.
 4. If Wardthread did not see it, the bypass detector should also fire.
 
 ### Safety limits
