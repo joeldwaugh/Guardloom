@@ -3,8 +3,11 @@
 Wardthread THREAD Draft 0.1 (Agentic-AI-Control-Plane, main bdb4739) carries
 the workflow ID as `gen_ai.run.id` on spans and audit records, and as the
 provisional token claim `thread.run_id`. The token copy is authoritative.
-Baggage and span copies are correlation only. Current Control Plane code
-lives at `proofing-testbed/src/thread_proof/`, with `proofing` aliases.
+Baggage and span copies are correlation only. Commit bdb4739 is provenance;
+its rewritten equivalent in thread-ward is
+674e32121b8e5add327be75464ae45707d456bdc. Current Wardthread code lives at
+`thread-ward/src/thread_ward/` in joeldwaugh/thread-ward. Proofthread lives
+in joeldwaugh/thread-proof.
 """
 
 from __future__ import annotations

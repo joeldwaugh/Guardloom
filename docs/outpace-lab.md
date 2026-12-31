@@ -47,7 +47,7 @@ Absence claims name their sources, systems, and period. Access wording is **firs
 
 [`admission/outpace-v1.1.1.json`](../admission/outpace-v1.1.1.json) records the T1 manual review, the lab-only scope, the commit, the checksums, the known risks (unsigned release, single maintainer, fast release cadence), and a re-review trigger on any version change.
 
-The Control Plane proofing-testbed `admission-record.schema.json` is for bundle artifacts. This lane uses [`schemas/outpace-admission-record.schema.json`](../schemas/outpace-admission-record.schema.json).
+The Proofthread `admission-record.schema.json` in [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof/blob/d436570ad9fb469045e6c484fcff0adc9945eccb/proofing-testbed/schemas/admission-record.schema.json) is for bundle artifacts. This lane uses [`schemas/outpace-admission-record.schema.json`](../schemas/outpace-admission-record.schema.json).
 
 ## Licence
 
