@@ -55,7 +55,7 @@ def test_gateway_schema_is_pinned_copy_with_common_id():
     assert schema["$id"] == GATEWAY_AUDIT_EVENT_ID
     lock = load_json(ROOT / "contracts.lock.json")
     entry = lock["copies"][0]
-    assert entry["source_repo"] == "joeldwaugh/Agentic-AI-Control-Plane"
+    assert entry["source_repo"] == "joeldwaugh/thread-architecture"
     assert entry["source_path"] == "contracts/schemas/gateway-audit-event.schema.json"
     assert entry["source_commit"] == "a7828740d8b32e95ccb8f9b6e5b9b854d7746fd9"
 

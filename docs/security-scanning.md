@@ -20,7 +20,7 @@ URL for that commit. See [TESTING.md](../TESTING.md).
 
 The existing CI workflow, including the zizmor job, stays in place. This
 document covers the security-scan workflow ported from
-[Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane)
+Agentic-AI-Control-Plane (now [thread-architecture](https://github.com/joeldwaugh/thread-architecture))
 at commit `a03c03b`.
 
 ## What blocks and what is advisory

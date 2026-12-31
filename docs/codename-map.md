@@ -10,7 +10,7 @@ Names locked on 29 December 2026 in Holdthread Draft 0.2. Pair each name with it
 | **Chartthread** | Cyber Knowledge Graph. Switchboard and structured memory, not a data lake. | [github.com/joeldwaugh/Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) |
 | **Guardloom** | Agentic SOC. Bypass and rogue-agent detection, external agentic-attack defense, role queues. | This repository, [github.com/joeldwaugh/Guardloom](https://github.com/joeldwaugh/Guardloom) |
 | **Lurethread** | Honeypot and deception capability inside Guardloom. | `lurethread/` data in this repository. Import package `thread_lure`, aliasing `thread_loom.lurethread`. |
-| **THREAD** | Workflow ID and delegation-chain specification. | [thread-spec.md](https://github.com/joeldwaugh/Agentic-AI-Control-Plane/blob/main/thread-spec.md) in the Control Plane repository |
+| **THREAD** | Workflow ID and delegation-chain specification. | [thread-spec.md](https://github.com/joeldwaugh/thread-architecture/blob/main/thread-spec.md) in the thread-architecture repository |
 
 Existing repository names stay unchanged. The table is the mapping.
 
