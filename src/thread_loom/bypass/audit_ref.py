@@ -1,7 +1,7 @@
 """Verify Wardthread signed `gateway_audit_ref` objects.
 
 The field list and canonical payload follow the published Chartthread contract
-in joeldwaugh/Agentic-AI-Control-Plane (`chartthread-audit-ref-contract.md`,
+in joeldwaugh/thread-architecture (`chartthread-audit-ref-contract.md`,
 THREAD Draft 0.1). Guardloom does not vendor Wardthread code. A bare string
 or an unsigned object is untrusted.
 

@@ -4,7 +4,7 @@
 [![security-scan](https://github.com/joeldwaugh/Guardloom/actions/workflows/security-scan.yml/badge.svg)](https://github.com/joeldwaugh/Guardloom/actions/workflows/security-scan.yml)
 [![scorecard](https://github.com/joeldwaugh/Guardloom/actions/workflows/scorecard.yml/badge.svg)](https://github.com/joeldwaugh/Guardloom/actions/workflows/scorecard.yml)
 
-Guardloom is the Agentic SOC for [Holdthread: Secure Agentic Architecture](https://github.com/joeldwaugh/Agentic-AI-Control-Plane). It watches for agents that skip the control plane, for rogue or hijacked agents, and for outside agentic attacks, and it keeps defenders and builders focused on the vulnerabilities that matter.
+Guardloom is the Agentic SOC for [Holdthread: Secure Agentic Architecture](https://github.com/joeldwaugh/thread-architecture). It watches for agents that skip the control plane, for rogue or hijacked agents, and for outside agentic attacks, and it keeps defenders and builders focused on the vulnerabilities that matter.
 
 **THREAD Architecture names.** Public names are Wardthread, Proofthread, Chartthread, Guardloom, and Lurethread. Code names are `thread_ward`, `thread_proof`, `thread_chart`, `thread_loom`, and `thread_lure`. This repository keeps the public name Guardloom. The Python distribution is `thread-loom`. The import package is `thread_loom`. The previous import package `guardloom` remains as a compatibility alias: `guardloom.x` and `thread_loom.x` resolve to the same module object. `thread_lure` aliases `thread_loom.lurethread`. The `guardloom` CLI remains, and `thread-loom` is the new CLI. Guardloom-owned schema `$id` values use `https://joelwaugh.pages.dev/schemas/thread/v1/loom/`. Readers still accept the previous GitHub `$id` values. `schemas/gateway-audit-event.schema.json` is a pinned copy of the Control Plane shared contract.
 
@@ -40,7 +40,7 @@ This scaffold includes:
 
 Related repositories:
 
-- Holdthread architecture and shared contracts: [joeldwaugh/Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane)
+- Holdthread architecture and shared contracts: [joeldwaugh/thread-architecture](https://github.com/joeldwaugh/thread-architecture)
 - Wardthread: [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). Current gateway and THREAD helpers live at [`thread-ward/src/thread_ward/`](https://github.com/joeldwaugh/thread-ward/tree/eedbd849e79b7b66c2f9121b83ad69d814d4053c/thread-ward/src/thread_ward) (`eedbd849e79b7b66c2f9121b83ad69d814d4053c`).
 - Chartthread (Cyber Knowledge Graph): [joeldwaugh/Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph). Local graph work uses the Azure Cosmos DB for NoSQL emulator.
 - Proofthread: [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). Current Proofthread code lives at `proofing-testbed/src/thread_proof/`, with `proofing` aliases.

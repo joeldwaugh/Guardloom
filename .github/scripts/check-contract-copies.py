@@ -16,7 +16,7 @@ from pathlib import Path
 GATEWAY_AUDIT_EVENT_ID = (
     "https://joelwaugh.pages.dev/schemas/thread/v1/common/gateway-audit-event.schema.json"
 )
-EXPECTED_SOURCE_REPO = "joeldwaugh/Agentic-AI-Control-Plane"
+EXPECTED_SOURCE_REPO = "joeldwaugh/thread-architecture"
 EXPECTED_SOURCE_PATH = "contracts/schemas/gateway-audit-event.schema.json"
 EXPECTED_SOURCE_COMMIT = "a7828740d8b32e95ccb8f9b6e5b9b854d7746fd9"
 
