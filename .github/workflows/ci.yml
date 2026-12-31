@@ -29,50 +29,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install pinned zizmor
-        run: .github/scripts/install-zizmor.sh "$GITHUB_WORKSPACE/.tools"
-
-      - name: Lint workflows offline
-        env:
-          ZIZMOR: ${{ github.workspace }}/.tools/zizmor
-          RESULTS_DIR: ${{ github.workspace }}/ci-results/zizmor
-        run: |
-          set -euo pipefail
-          commit="$(.github/scripts/commit-sha.sh)"
-          mkdir -p "$RESULTS_DIR"
-          set +e
-          "$ZIZMOR" --offline --strict-collection --format=json .github/workflows \
-            >"$RESULTS_DIR/zizmor.json" 2>"$RESULTS_DIR/zizmor.json.stderr"
-          json_status=$?
-          "$ZIZMOR" --offline --strict-collection --format=sarif .github/workflows \
-            >"$RESULTS_DIR/zizmor.sarif" 2>"$RESULTS_DIR/zizmor.sarif.stderr"
-          sarif_status=$?
-          "$ZIZMOR" --offline --strict-collection --format=plain .github/workflows \
-            >"$RESULTS_DIR/zizmor.plain.txt" 2>&1
-          plain_status=$?
-          set -e
-          python3 .github/scripts/write-zizmor-summary.py \
-            --commit "$commit" \
-            --json "$RESULTS_DIR/zizmor.json" \
-            --counts-out "$RESULTS_DIR/counts.json" \
-            --plain "$RESULTS_DIR/zizmor.plain.txt"
-          findings="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["total"])' "$RESULTS_DIR/counts.json")"
-          if [[ $sarif_status -ne 0 ]]; then
-            echo "zizmor SARIF run failed with exit $sarif_status" >&2
-            cat "$RESULTS_DIR/zizmor.sarif.stderr" >&2 || true
-            exit "$sarif_status"
-          fi
-          if [[ $json_status -eq 1 || $plain_status -eq 1 ]]; then
-            echo "zizmor failed to run" >&2
-            cat "$RESULTS_DIR/zizmor.json.stderr" >&2 || true
-            cat "$RESULTS_DIR/zizmor.plain.txt" >&2 || true
-            exit 1
-          fi
-          if [[ "$findings" != "0" || $json_status -ne 0 || $plain_status -ne 0 ]]; then
-            echo "zizmor reported $findings finding(s)" >&2
-            cat "$RESULTS_DIR/zizmor.plain.txt" >&2 || true
-            exit 1
-          fi
+      - name: Install and run zizmor
+        uses: joeldwaugh/thread-architecture/.github/actions/zizmor@73be7b5ca7c777e34b08c06e7238cd0f06667701
+        with:
+          version: ${{ env.ZIZMOR_VERSION }}
+          commit: ${{ env.COMMIT_SHA }}
 
       - name: Upload zizmor results
         if: always()
@@ -291,28 +252,22 @@ jobs:
           path: artifacts
 
       - name: Write combined job summary
-        env:
-          ZIZMOR_RESULT: ${{ needs.zizmor.result }}
-          LINT_RESULT: ${{ needs.lint.result }}
-          PYTEST_RESULT: ${{ needs.pytest.result }}
-          PACKAGE_RESULT: ${{ needs.package.result }}
-          CONTRACT_COPIES_RESULT: ${{ needs.contract-copies.result }}
-        run: |
-          python3 .github/scripts/write-combined-summary.py \
-            --commit "$COMMIT_SHA" \
-            --run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
-            --artifacts-dir artifacts \
-            --out ci-results/ci-summary/summary.md \
-            --suite "zizmor" zizmor-results \
-            --suite "lint" lint-results \
-            --suite "pytest" pytest-results \
-            --suite "package" package-results \
-            --suite "contract copies" contract-copies-results \
-            --job-result "zizmor" "$ZIZMOR_RESULT" \
-            --job-result "lint" "$LINT_RESULT" \
-            --job-result "pytest" "$PYTEST_RESULT" \
-            --job-result "package" "$PACKAGE_RESULT" \
-            --job-result "contract copies" "$CONTRACT_COPIES_RESULT"
+        uses: joeldwaugh/thread-architecture/.github/actions/ci-summary@73be7b5ca7c777e34b08c06e7238cd0f06667701
+        with:
+          commit: ${{ env.COMMIT_SHA }}
+          run-url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          suites: |
+            zizmor|zizmor-results
+            lint|lint-results
+            pytest|pytest-results
+            package|package-results
+            contract copies|contract-copies-results
+          job-results: |
+            zizmor|${{ needs.zizmor.result }}
+            lint|${{ needs.lint.result }}
+            pytest|${{ needs.pytest.result }}
+            package|${{ needs.package.result }}
+            contract copies|${{ needs.contract-copies.result }}
 
       - name: Upload combined summary
         if: always()
