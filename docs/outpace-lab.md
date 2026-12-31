@@ -39,7 +39,7 @@ Timestamps without a proven zone keep their original text and an unknown time st
 
 The reader CSV drops source locations and native event IDs. The original export stays the record. Guardloom stores its SHA-256 and recovers locations with an interim lookup.
 
-A THREAD join is made only when a trusted `thread.run_id` is present. A weaker `gen_ai.run.id` match is `inferred`. Otherwise the record stays uncorrelated. The adapter does not invent a correlation.
+A THREAD Run ID join is made only when a trusted `thread.run_id` is present. A weaker `gen_ai.run.id` match is `inferred`. Otherwise the record stays uncorrelated. The adapter does not invent a correlation.
 
 Absence claims name their sources, systems, and period. Access wording is **first recorded access**. Security-tool alerts stay leads.
 

@@ -25,11 +25,11 @@ Guardloom's own code is Apache-2.0. Guardloom's prose and documentation are CC B
 
 Unlicensed repositories are avoided.
 
-## Related Holdthread repositories
+## Related THREAD Architecture repositories
 
 | Project | Repository | Notes |
 |---|---|---|
-| Wardthread | [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward) | Same dual license. THREAD Draft 0.1 (`thread-spec.md`, CC BY-NC 4.0) remains in the Control Plane. Gateway, span, and audit-ref code (Apache-2.0) was first recorded at Control Plane commit `bdb4739`; that commit is provenance, and its rewritten equivalent in thread-ward is `674e32121b8e5add327be75464ae45707d456bdc`. Current Wardthread code lives at `thread-ward/src/thread_ward/`. Guardloom consumes those field names and the published audit-ref contract. It does not vendor Wardthread. Guardloom's own implementation lives at `src/thread_loom/`, with `src/guardloom/` aliases. The pinned outpace adapter lives at `src/thread_loom/outpace/`. |
+| Wardthread | [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward) | Same dual license. THREAD Run ID Draft 0.1 (`thread-spec.md`, CC BY-NC 4.0) remains in the Control Plane. Gateway, span, and audit-ref code (Apache-2.0) was first recorded at Control Plane commit `bdb4739`; that commit is provenance, and its rewritten equivalent in thread-ward is `674e32121b8e5add327be75464ae45707d456bdc`. Current Wardthread code lives at `thread-ward/src/thread_ward/`. Guardloom consumes those field names and the published audit-ref contract. It does not vendor Wardthread. Guardloom's own implementation lives at `src/thread_loom/`, with `src/guardloom/` aliases. The pinned outpace adapter lives at `src/thread_loom/outpace/`. |
 | Proofthread | [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof) | Same dual license. Current Proofthread code lives at `proofing-testbed/src/thread_proof/`, with `proofing` aliases. |
 | Chartthread | [joeldwaugh/thread-chart](https://github.com/joeldwaugh/thread-chart) | Coverage and blast radius. Azure Cosmos DB for NoSQL emulator for local graph work. |
 
@@ -66,10 +66,10 @@ These tools are called in CI. They are not vendored. Licenses were read from the
 
 OpenCanary and Thinkst names belong to Thinkst Applied Research. Cowrie, Strix, pentest-ai, RedAmon, DefectDojo, outpace, Tracecat, and Shuffle names belong to their owners. This project is not affiliated with or endorsed by any of them.
 
-## Holdthread sources
+## THREAD Architecture sources
 
 Design constraints in this repository follow:
 
-- Joel D. Waugh, *Holdthread: Secure Agentic Architecture*, Draft 0.2, locked 29 December 2026
-- Joel D. Waugh, *THREAD: Trusted Human-Reviewed Enforcement for Agentic Defense*, Draft 0.1, 29 December 2026, design answers 30 December 2026
+- Joel D. Waugh, *THREAD Architecture: Secure Agentic Architecture*, Public Draft 0.4, 30 December 2026
+- Joel D. Waugh, *THREAD Run ID: Trusted Human-Reviewed Enforcement for Agentic Defense*, Draft 0.1, 29 December 2026, design answers 30 December 2026
 - Joel D. Waugh, *Tightly Scoped Agentic Penetration Testing* (Project 8B), 29 December 2026
