@@ -1,8 +1,8 @@
 # Guardloom
 
-[![CI](https://github.com/joeldwaugh/Guardloom/actions/workflows/ci.yml/badge.svg)](https://github.com/joeldwaugh/Guardloom/actions/workflows/ci.yml)
-[![security-scan](https://github.com/joeldwaugh/Guardloom/actions/workflows/security-scan.yml/badge.svg)](https://github.com/joeldwaugh/Guardloom/actions/workflows/security-scan.yml)
-[![scorecard](https://github.com/joeldwaugh/Guardloom/actions/workflows/scorecard.yml/badge.svg)](https://github.com/joeldwaugh/Guardloom/actions/workflows/scorecard.yml)
+[![CI](https://github.com/joeldwaugh/thread-loom/actions/workflows/ci.yml/badge.svg)](https://github.com/joeldwaugh/thread-loom/actions/workflows/ci.yml)
+[![security-scan](https://github.com/joeldwaugh/thread-loom/actions/workflows/security-scan.yml/badge.svg)](https://github.com/joeldwaugh/thread-loom/actions/workflows/security-scan.yml)
+[![scorecard](https://github.com/joeldwaugh/thread-loom/actions/workflows/scorecard.yml/badge.svg)](https://github.com/joeldwaugh/thread-loom/actions/workflows/scorecard.yml)
 
 Guardloom is the Agentic SOC for [Holdthread: Secure Agentic Architecture](https://github.com/joeldwaugh/thread-architecture). It watches for agents that skip the control plane, for rogue or hijacked agents, and for outside agentic attacks, and it keeps defenders and builders focused on the vulnerabilities that matter.
 
@@ -42,7 +42,7 @@ Related repositories:
 
 - Holdthread architecture and shared contracts: [joeldwaugh/thread-architecture](https://github.com/joeldwaugh/thread-architecture)
 - Wardthread: [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). Current gateway and THREAD helpers live at [`thread-ward/src/thread_ward/`](https://github.com/joeldwaugh/thread-ward/tree/eedbd849e79b7b66c2f9121b83ad69d814d4053c/thread-ward/src/thread_ward) (`eedbd849e79b7b66c2f9121b83ad69d814d4053c`).
-- Chartthread (Cyber Knowledge Graph): [joeldwaugh/Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph). Local graph work uses the Azure Cosmos DB for NoSQL emulator.
+- Chartthread (Cyber Knowledge Graph): [joeldwaugh/thread-chart](https://github.com/joeldwaugh/thread-chart). Local graph work uses the Azure Cosmos DB for NoSQL emulator.
 - Proofthread: [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). Current Proofthread code lives at `proofing-testbed/src/thread_proof/`, with `proofing` aliases.
 - `schemas/gateway-audit-event.schema.json` remains a pinned copy of the Control Plane shared contract. Its description still cites Control Plane `bdb4739` as provenance; the rewritten equivalent in thread-ward is `674e32121b8e5add327be75464ae45707d456bdc`. The copy is left byte-identical.
 

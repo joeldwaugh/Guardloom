@@ -52,7 +52,7 @@ Match order: audit ID, then `gen_ai.tool.call.id`, then `trace_id`+`span_id`, th
 
 ## Answers to the scaffold pull request questions 1–3
 
-These answers replace the open questions on [the scaffold pull request](https://github.com/joeldwaugh/Guardloom/pull/1).
+These answers replace the open questions on [the scaffold pull request](https://github.com/joeldwaugh/thread-loom/pull/1).
 
 1. **Should Guardloom freeze on the Draft 0.2 `workflow_id` field until THREAD lands?**  
    No. THREAD Draft 0.1 has landed on Control Plane `main` at `bdb4739`. That commit is provenance; its rewritten equivalent in thread-ward is `674e32121b8e5add327be75464ae45707d456bdc`. Current Wardthread code lives in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward) at [`thread-ward/src/thread_ward/`](https://github.com/joeldwaugh/thread-ward/tree/eedbd849e79b7b66c2f9121b83ad69d814d4053c/thread-ward/src/thread_ward). Guardloom now keys on `gen_ai.run.id` and the trusted token claim `thread.run_id`. The older placeholder `workflow_id` is accepted only as a gateway-held copy of the same value.
