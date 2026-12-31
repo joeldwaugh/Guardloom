@@ -68,10 +68,10 @@ fixtures stay in scope.
 | [OpenSSF Scorecard](https://github.com/ossf/scorecard-action) | Apache-2.0 | Supply-chain posture: pinning, token permissions, SAST, Dependabot | Never; SARIF only | All Scorecard findings |
 | [Dependabot](https://docs.github.com/en/code-security/dependabot) | GitHub service | Weekly version updates for pip and GitHub Actions | Not a CI gate | Update PRs |
 
-Python dependencies are version ranges in `pyproject.toml`. There is no
-hashed lockfile. CI resolves the extras into a temporary freeze file for
-OSV-Scanner and pip-audit. That freeze is an artifact, not a committed
-lockfile.
+Python dependencies are version ranges in `pyproject.toml`.
+`requirements.txt` is the hashed lockfile for all supported extras. CI
+installs it with `pip --require-hashes`. OSV-Scanner reads the lockfile.
+pip-audit reads pins exported from the lockfile.
 
 GitHub dependency review needs the repository dependency graph. If that
 setting is off, the workflow records the API failure and falls back to a
@@ -172,8 +172,8 @@ matching file is under an ignored fixture path.
 - Languages in this repo are Python and Rego, plus GitHub Actions YAML,
   Shell helpers, and Makefile. CodeQL covers Python and Actions only. The
   coverage map records the rest, including that Rego is outside CodeQL.
-- There is no `requirements.txt` or lockfile. Dependency scans must resolve
-  extras first.
+- `requirements.txt` is the hashed lockfile. CI installs it with
+  `pip --require-hashes`.
 - zizmor already requires SHA-pinned actions and offline workflow lint with
   zero findings. Action SHAs match the Control Plane pins.
 - Guardloom and Lurethread names are unchanged. A naming decision is still
