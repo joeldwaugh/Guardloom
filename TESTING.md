@@ -34,6 +34,8 @@ The security-scan workflow writes these 90-day artifacts: `codeql-results`, `sem
 
 CI uses Python 3.12 and zizmor 1.34.0. The zizmor job runs with online audits off. Artifacts are kept for 90 days.
 
+The zizmor job and the CI summary job call the shared composite actions in [thread-architecture](https://github.com/joeldwaugh/thread-architecture), pinned to a full commit SHA. The job names stay `zizmor` and `CI summary`.
+
 Machine-readable files in the artifacts:
 
 - pytest: `pytest.xml` (JUnit XML)
