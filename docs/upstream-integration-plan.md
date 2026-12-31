@@ -43,7 +43,7 @@ Unlicensed repositories are avoided. Guardloom does not vendor them, fork them, 
 | Component | Repository | Notes |
 |---|---|---|
 | Wardthread | [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward) | Dual license matches this repo. THREAD Draft 0.1 landed on Control Plane `main` at `bdb4739`; that commit is provenance. Its rewritten equivalent in thread-ward is `674e32121b8e5add327be75464ae45707d456bdc`. Current Wardthread code lives at [`thread-ward/src/thread_ward/`](https://github.com/joeldwaugh/thread-ward/tree/eedbd849e79b7b66c2f9121b83ad69d814d4053c/thread-ward/src/thread_ward). Guardloom consumes `gen_ai.run.id`, `thread.run_id`, and signed `gateway_audit_ref` records. Holdthread architecture and contracts stay in the Control Plane. |
-| Chartthread | [joeldwaugh/Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) | Graph queries for coverage and blast radius. Local runs use the Azure Cosmos DB for NoSQL emulator. |
+| Chartthread | [joeldwaugh/thread-chart](https://github.com/joeldwaugh/thread-chart) | Graph queries for coverage and blast radius. Local runs use the Azure Cosmos DB for NoSQL emulator. |
 | Proofthread | [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof) | Promotion gate for detections and graph changes. Current Proofthread code lives at `proofing-testbed/src/thread_proof/`, with `proofing` aliases. |
 
 ## What Guardloom builds

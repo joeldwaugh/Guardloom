@@ -31,7 +31,7 @@ Unlicensed repositories are avoided.
 |---|---|---|
 | Wardthread | [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward) | Same dual license. THREAD Draft 0.1 (`thread-spec.md`, CC BY-NC 4.0) remains in the Control Plane. Gateway, span, and audit-ref code (Apache-2.0) was first recorded at Control Plane commit `bdb4739`; that commit is provenance, and its rewritten equivalent in thread-ward is `674e32121b8e5add327be75464ae45707d456bdc`. Current Wardthread code lives at `thread-ward/src/thread_ward/`. Guardloom consumes those field names and the published audit-ref contract. It does not vendor Wardthread. Guardloom's own implementation lives at `src/thread_loom/`, with `src/guardloom/` aliases. The pinned outpace adapter lives at `src/thread_loom/outpace/`. |
 | Proofthread | [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof) | Same dual license. Current Proofthread code lives at `proofing-testbed/src/thread_proof/`, with `proofing` aliases. |
-| Chartthread | [joeldwaugh/Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) | Coverage and blast radius. Azure Cosmos DB for NoSQL emulator for local graph work. |
+| Chartthread | [joeldwaugh/thread-chart](https://github.com/joeldwaugh/thread-chart) | Coverage and blast radius. Azure Cosmos DB for NoSQL emulator for local graph work. |
 
 ## Python packages
 

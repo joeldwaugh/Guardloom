@@ -7,8 +7,8 @@ Names locked on 29 December 2026 in Holdthread Draft 0.2. Pair each name with it
 | **Holdthread** | Umbrella architecture. Formal title: *Secure Agentic Architecture*. | Umbrella paper. Public home defaults to the Control Plane repository and joelwaugh.pages.dev. |
 | **Wardthread** | Runtime trust boundary and gateway. | [github.com/joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). Current code: [`thread-ward/src/thread_ward/`](https://github.com/joeldwaugh/thread-ward/tree/eedbd849e79b7b66c2f9121b83ad69d814d4053c/thread-ward/src/thread_ward). Holdthread architecture paper stays in the Control Plane. |
 | **Proofthread** | Proofing Framework and Testbed. Release gate before an agent bundle runs. | [github.com/joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof) |
-| **Chartthread** | Cyber Knowledge Graph. Switchboard and structured memory, not a data lake. | [github.com/joeldwaugh/Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) |
-| **Guardloom** | Agentic SOC. Bypass and rogue-agent detection, external agentic-attack defense, role queues. | This repository, [github.com/joeldwaugh/Guardloom](https://github.com/joeldwaugh/Guardloom) |
+| **Chartthread** | Cyber Knowledge Graph. Switchboard and structured memory, not a data lake. | [github.com/joeldwaugh/thread-chart](https://github.com/joeldwaugh/thread-chart) |
+| **Guardloom** | Agentic SOC. Bypass and rogue-agent detection, external agentic-attack defense, role queues. | This repository, [github.com/joeldwaugh/thread-loom](https://github.com/joeldwaugh/thread-loom) |
 | **Lurethread** | Honeypot and deception capability inside Guardloom. | `lurethread/` data in this repository. Import package `thread_lure`, aliasing `thread_loom.lurethread`. |
 | **THREAD** | Workflow ID and delegation-chain specification. | [thread-spec.md](https://github.com/joeldwaugh/thread-architecture/blob/main/thread-spec.md) in the thread-architecture repository |
 
