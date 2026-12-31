@@ -40,9 +40,11 @@ This scaffold includes:
 
 Related repositories:
 
-- Wardthread (Control Plane): [joeldwaugh/Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane)
+- Holdthread architecture and shared contracts: [joeldwaugh/Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane)
+- Wardthread: [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). Current gateway and THREAD helpers live at [`thread-ward/src/thread_ward/`](https://github.com/joeldwaugh/thread-ward/tree/eedbd849e79b7b66c2f9121b83ad69d814d4053c/thread-ward/src/thread_ward) (`eedbd849e79b7b66c2f9121b83ad69d814d4053c`).
 - Chartthread (Cyber Knowledge Graph): [joeldwaugh/Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph). Local graph work uses the Azure Cosmos DB for NoSQL emulator.
-- Proofthread lives in the Control Plane repository under `proofing-framework/` and `proofing-testbed/`. Current Proofthread code lives at `proofing-testbed/src/thread_proof/`, with `proofing` aliases.
+- Proofthread: [joeldwaugh/thread-proof](https://github.com/joeldwaugh/thread-proof). Current Proofthread code lives at `proofing-testbed/src/thread_proof/`, with `proofing` aliases.
+- `schemas/gateway-audit-event.schema.json` remains a pinned copy of the Control Plane shared contract. Its description still cites Control Plane `bdb4739` as provenance; the rewritten equivalent in thread-ward is `674e32121b8e5add327be75464ae45707d456bdc`. The copy is left byte-identical.
 
 THREAD Draft 0.1 has landed in Wardthread. Guardloom reads `gen_ai.run.id` on spans and audit records, the trusted token claim `thread.run_id`, the signed `gateway_audit_ref`, and the SaaS correlation marks `bound`, `shared_id`, and `inferred`. See [docs/thread-bypass.md](docs/thread-bypass.md).
 
